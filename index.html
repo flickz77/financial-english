@@ -1,0 +1,3489 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+<meta name="theme-color" content="#0f1226" />
+<title>Financial English — тренажёр</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💰</text></svg>" />
+<style>
+/* ===== Financial English Trainer — styles ===== */
+:root {
+  --bg: #0f1226;
+  --bg2: #161a36;
+  --card: #1c2147;
+  --card2: #232a59;
+  --line: #2c3470;
+  --txt: #eef0ff;
+  --muted: #9aa3d6;
+  --accent: #6c8cff;
+  --accent2: #8a6cff;
+  --green: #34d399;
+  --green-bg: #0e3b2e;
+  --red: #fb7185;
+  --red-bg: #41182a;
+  --yellow: #fbbf24;
+  --shadow: 0 10px 30px rgba(0,0,0,.35);
+  --radius: 18px;
+  --maxw: 720px;
+}
+[data-theme="light"] {
+  --bg: #f3f5ff;
+  --bg2: #ffffff;
+  --card: #ffffff;
+  --card2: #f0f3ff;
+  --line: #e2e7ff;
+  --txt: #14183a;
+  --muted: #5b639a;
+  --accent: #4f6bff;
+  --accent2: #7a52ff;
+  --green: #10b981;
+  --green-bg: #d8f6ec;
+  --red: #e11d48;
+  --red-bg: #ffe1e8;
+  --yellow: #d97706;
+  --shadow: 0 10px 30px rgba(40,50,120,.12);
+}
+
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html, body { margin: 0; padding: 0; }
+body {
+  background: radial-gradient(1200px 600px at 50% -10%, var(--bg2), var(--bg)) fixed;
+  color: var(--txt);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  line-height: 1.45;
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+}
+#app { max-width: var(--maxw); margin: 0 auto; padding: 14px 14px 60px; }
+
+/* ---- header ---- */
+.appbar { display: flex; align-items: center; gap: 10px; margin-bottom: 16px; min-height: 44px; }
+.appbar .title { font-weight: 800; font-size: 18px; letter-spacing: .2px; }
+.appbar .title small { display:block; font-weight:600; font-size:11px; color: var(--muted); letter-spacing:.4px; text-transform: uppercase; }
+.appbar .spacer { flex: 1; }
+.iconbtn {
+  border: 1px solid var(--line); background: var(--card); color: var(--txt);
+  width: 40px; height: 40px; border-radius: 12px; font-size: 18px; cursor: pointer;
+  display: inline-flex; align-items: center; justify-content: center; transition: .15s;
+}
+.iconbtn:hover { border-color: var(--accent); transform: translateY(-1px); }
+.iconbtn.active { background: var(--accent); border-color: var(--accent); color:#fff; }
+
+/* ---- generic ---- */
+.card {
+  background: var(--card); border: 1px solid var(--line); border-radius: var(--radius);
+  padding: 16px; box-shadow: var(--shadow);
+}
+.muted { color: var(--muted); }
+.center { text-align: center; }
+h2 { margin: 4px 0 10px; font-size: 20px; }
+h3 { margin: 0 0 8px; font-size: 15px; color: var(--muted); text-transform: uppercase; letter-spacing: .6px; }
+.row { display: flex; gap: 10px; align-items: center; }
+.wrap { flex-wrap: wrap; }
+.grow { flex: 1; }
+
+button { font-family: inherit; }
+.btn {
+  border: 1px solid var(--line); background: var(--card2); color: var(--txt);
+  padding: 12px 16px; border-radius: 14px; font-size: 15px; font-weight: 650; cursor: pointer;
+  transition: .15s; display:inline-flex; align-items:center; gap:8px; justify-content:center;
+}
+.btn:hover { border-color: var(--accent); transform: translateY(-1px); }
+.btn:active { transform: translateY(0); }
+.btn.primary { background: linear-gradient(135deg, var(--accent), var(--accent2)); border:none; color:#fff; }
+.btn.ghost { background: transparent; }
+.btn.green { background: var(--green); border:none; color:#04261b; }
+.btn.red { background: var(--red); border:none; color:#3a0a16; }
+.btn.block { width: 100%; }
+.btn.lg { padding: 16px 20px; font-size: 16px; }
+.btn:disabled { opacity:.5; cursor: default; transform:none; }
+
+/* ---- dashboard ---- */
+.hero { display:flex; gap:16px; align-items:center; }
+.ring { flex: 0 0 auto; }
+.hero .stat { font-size: 13px; color: var(--muted); }
+.hero .stat b { color: var(--txt); font-size: 15px; }
+.kpis { display:grid; grid-template-columns: repeat(3,1fr); gap:10px; margin-top:14px; }
+.kpi { background: var(--card2); border:1px solid var(--line); border-radius:14px; padding:10px; text-align:center; }
+.kpi .n { font-size: 22px; font-weight: 800; }
+.kpi .l { font-size: 11px; color: var(--muted); }
+
+.due-banner {
+  margin-top:14px; background: linear-gradient(135deg, rgba(108,140,255,.18), rgba(138,108,255,.18));
+  border:1px solid var(--accent); border-radius:16px; padding:14px; display:flex; align-items:center; gap:12px;
+}
+.due-banner .big { font-size: 26px; font-weight: 800; }
+
+/* ---- scope chips ---- */
+.chips { display:flex; gap:8px; flex-wrap:wrap; margin: 6px 0 2px; }
+.chip {
+  border:1px solid var(--line); background: var(--card); color: var(--muted);
+  padding: 7px 12px; border-radius: 999px; font-size: 13px; font-weight:650; cursor:pointer; transition:.15s;
+}
+.chip:hover { border-color: var(--accent); }
+.chip.on { background: var(--accent); border-color: var(--accent); color:#fff; }
+
+/* ---- mode grid ---- */
+.modes { display:grid; grid-template-columns: repeat(2,1fr); gap:12px; margin-top:8px; }
+.mode {
+  background: var(--card); border:1px solid var(--line); border-radius:16px; padding:16px 14px;
+  cursor:pointer; transition:.15s; text-align:left; display:flex; flex-direction:column; gap:6px; min-height:104px;
+}
+.mode:hover { border-color: var(--accent); transform: translateY(-2px); box-shadow: var(--shadow); }
+.mode .emoji { font-size: 26px; }
+.mode .name { font-weight: 750; font-size: 15px; }
+.mode .desc { font-size: 12px; color: var(--muted); }
+
+/* ---- progress bar (session) ---- */
+.progress { height: 8px; background: var(--card2); border-radius:999px; overflow:hidden; margin: 2px 0 14px; }
+.progress > i { display:block; height:100%; background: linear-gradient(90deg, var(--accent), var(--accent2)); width:0; transition: width .3s; }
+.qcount { font-size:13px; color:var(--muted); }
+
+/* ---- flashcard ---- */
+.flash-wrap { perspective: 1400px; margin: 6px 0 14px; }
+.flash {
+  position: relative; width:100%; min-height: 260px; cursor: pointer;
+  transform-style: preserve-3d; transition: transform .5s; border-radius: 22px;
+}
+.flash.flipped { transform: rotateY(180deg); }
+.flash .face {
+  position:absolute; inset:0; backface-visibility:hidden; -webkit-backface-visibility:hidden;
+  background: var(--card); border:1px solid var(--line); border-radius:22px; box-shadow: var(--shadow);
+  display:flex; flex-direction:column; align-items:center; justify-content:center; gap:12px; padding:24px; text-align:center;
+}
+.flash .back { transform: rotateY(180deg); }
+.flash .term { font-size: 30px; font-weight: 800; }
+.flash .trans { font-size: 20px; font-weight: 650; }
+.flash .hint { font-size: 13px; color: var(--muted); max-width: 90%; }
+.flash .tag { position:absolute; top:12px; left:14px; font-size:12px; color:var(--muted); }
+.flip-hint { text-align:center; font-size:12px; color:var(--muted); margin-top:-6px; margin-bottom:10px; }
+
+/* ---- question card ---- */
+.qcard { text-align:center; padding: 22px 16px; }
+.qprompt-label { font-size:12px; color:var(--muted); text-transform:uppercase; letter-spacing:.6px; }
+.qprompt { font-size: 26px; font-weight: 800; margin: 8px 0 4px; }
+.qsub { font-size: 14px; color: var(--muted); }
+
+.options { display:grid; gap:10px; margin-top:14px; }
+.opt {
+  border:1px solid var(--line); background:var(--card2); color:var(--txt);
+  padding:14px 16px; border-radius:14px; font-size:15px; cursor:pointer; text-align:left; transition:.12s; font-weight:600;
+}
+.opt:hover { border-color: var(--accent); }
+.opt.correct { background: var(--green-bg); border-color: var(--green); color: var(--green); }
+.opt.wrong { background: var(--red-bg); border-color: var(--red); color: var(--red); }
+.opt:disabled { cursor: default; }
+
+.tinput {
+  width:100%; padding:14px 16px; font-size:18px; border-radius:14px; border:1px solid var(--line);
+  background: var(--bg2); color: var(--txt); text-align:center; outline:none; font-weight:650;
+}
+.tinput:focus { border-color: var(--accent); }
+.feedback { margin-top:12px; font-size:15px; font-weight:700; min-height:24px; }
+.feedback.ok { color: var(--green); }
+.feedback.no { color: var(--red); }
+.feedback.close { color: var(--yellow); }
+.answer-reveal { font-size:15px; margin-top:6px; }
+.answer-reveal b { color: var(--accent); }
+
+/* ---- matching ---- */
+.match-grid { display:grid; grid-template-columns: 1fr 1fr; gap:10px; margin-top:12px; }
+.match-col { display:flex; flex-direction:column; gap:10px; }
+.match-item {
+  border:1px solid var(--line); background:var(--card2); color:var(--txt);
+  padding:12px; border-radius:12px; font-size:14px; cursor:pointer; transition:.12s; font-weight:600; text-align:center;
+}
+.match-item:hover { border-color: var(--accent); }
+.match-item.sel { border-color: var(--accent); background: rgba(108,140,255,.18); }
+.match-item.done { opacity:.25; pointer-events:none; border-style:dashed; }
+.match-item.bad { animation: shake .35s; border-color: var(--red); }
+@keyframes shake { 0%,100%{transform:translateX(0)} 25%{transform:translateX(-6px)} 75%{transform:translateX(6px)} }
+
+/* ---- list ---- */
+.search { width:100%; padding:12px 14px; border-radius:12px; border:1px solid var(--line); background:var(--bg2); color:var(--txt); font-size:15px; outline:none; margin-bottom:10px; }
+.search:focus { border-color: var(--accent); }
+.wlist { display:flex; flex-direction:column; gap:8px; }
+.witem { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:12px 14px; }
+.witem .en { font-weight: 750; font-size: 15px; display:flex; align-items:center; gap:8px; }
+.witem .ru { font-size: 13px; color: var(--muted); margin-top: 2px; }
+.witem .def { font-size: 12px; color: var(--muted); margin-top: 6px; display:none; }
+.witem.open .def { display:block; }
+.witem .bar { display:flex; gap:6px; margin-top:8px; flex-wrap:wrap; }
+.dot { width:10px; height:10px; border-radius:50%; display:inline-block; flex:0 0 auto; }
+.dot.easy { background: var(--green); }
+.dot.medium { background: var(--yellow); }
+.dot.hard { background: var(--red); }
+.pill { font-size:11px; padding:3px 8px; border-radius:999px; border:1px solid var(--line); color:var(--muted); cursor:pointer; }
+.pill.on-known { background: var(--accent); color:#fff; border-color:var(--accent); }
+.pill.on-learned { background: var(--green); color:#04261b; border-color:var(--green); }
+
+/* ---- results ---- */
+.result-score { font-size: 52px; font-weight: 900; }
+.result-grade { font-size: 18px; font-weight: 700; }
+.missed { margin-top:14px; text-align:left; display:flex; flex-direction:column; gap:6px; }
+.missed .m { background: var(--card2); border:1px solid var(--line); border-radius:10px; padding:8px 12px; font-size:14px; }
+.missed .m b { color: var(--accent); }
+
+/* ---- toast ---- */
+#toast {
+  position: fixed; left:50%; bottom:24px; transform: translateX(-50%) translateY(20px);
+  background: var(--card); border:1px solid var(--accent); color:var(--txt); padding:10px 18px;
+  border-radius:12px; box-shadow: var(--shadow); opacity:0; pointer-events:none; transition:.25s; z-index:50; font-weight:650; font-size:14px;
+}
+#toast.show { opacity:1; transform: translateX(-50%) translateY(0); }
+
+/* ---- settings ---- */
+.set-row { display:flex; align-items:center; justify-content:space-between; padding:12px 0; border-bottom:1px solid var(--line); gap:12px; }
+.set-row:last-child { border-bottom:none; }
+.set-row .lbl { font-weight:650; }
+.set-row .sub { font-size:12px; color:var(--muted); }
+.switch { width:50px; height:28px; border-radius:999px; background:var(--card2); border:1px solid var(--line); position:relative; cursor:pointer; flex:0 0 auto; transition:.2s; }
+.switch::after { content:""; position:absolute; top:2px; left:2px; width:22px; height:22px; border-radius:50%; background:var(--muted); transition:.2s; }
+.switch.on { background: var(--accent); border-color:var(--accent); }
+.switch.on::after { left:24px; background:#fff; }
+
+.tta { width:100%; min-height:90px; border-radius:12px; border:1px solid var(--line); background:var(--bg2); color:var(--txt); padding:10px; font-size:12px; font-family: ui-monospace, Menlo, Consolas, monospace; }
+
+.empty { text-align:center; color:var(--muted); padding:30px 10px; }
+
+@media (max-width: 480px) {
+  .modes { grid-template-columns: 1fr 1fr; }
+  .flash .term { font-size: 26px; }
+  .qprompt { font-size: 22px; }
+  .result-score { font-size: 44px; }
+}
+
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+window.onerror=function(m,s,l,c,e){try{var a=document.getElementById('app')||document.body;a.innerHTML='<div style="padding:24px;color:#eef0ff;font-family:sans-serif;line-height:1.5"><h2>Что-то пошло не так</h2><p>'+(m||'')+'</p><p style="color:#9aa3d6">Сделай скриншот этого экрана и пришли мне — починю.</p></div>';}catch(_){}};
+</script>
+<script>
+const WORDS =
+[
+  {
+    "id": 1,
+    "en": "Change",
+    "ru": "Сдача / Мелочь",
+    "def": "the money you get back when you pay more than the price of something",
+    "level": "easy"
+  },
+  {
+    "id": 2,
+    "en": "Receipt",
+    "ru": "Чек (в магазине)",
+    "def": "a piece of paper that proves you have paid for something",
+    "level": "easy"
+  },
+  {
+    "id": 3,
+    "en": "Bill",
+    "ru": "Счет (в ресторане, за ЖКХ и т.п.), банкнота (Am.E.)",
+    "def": "a document that shows how much money you must pay for goods or services",
+    "level": "easy"
+  },
+  {
+    "id": 4,
+    "en": "beggar",
+    "ru": "попрошайка",
+    "def": "a poor person who asks strangers for money in the street",
+    "level": "easy"
+  },
+  {
+    "id": 5,
+    "en": "Overdraft",
+    "ru": "овердрафт (сумма, получаемая по чеку сверх остатка на текущем счёте) / превышение кредита;  / превышение кредитного лимита / разрешённый перерасход средств по счету",
+    "def": "an arrangement that lets you spend more money than you have in your bank account",
+    "level": "medium"
+  },
+  {
+    "id": 6,
+    "en": "Credit rating",
+    "ru": "Кредитный рейтинг",
+    "def": "a score that shows how likely someone is to pay back money they borrow",
+    "level": "easy"
+  },
+  {
+    "id": 7,
+    "en": "To take out a loan (from a bank)",
+    "ru": "взять кредит в банке",
+    "def": "to borrow a sum of money from a bank and agree to pay it back",
+    "level": "hard"
+  },
+  {
+    "id": 8,
+    "en": "To apply for a loan",
+    "ru": "подать заявку на получение кредита",
+    "def": "to formally ask a bank to lend you money",
+    "level": "hard"
+  },
+  {
+    "id": 9,
+    "en": "Credit",
+    "ru": "ком., фин. кредит",
+    "def": "money that a bank lets you borrow now and pay back later",
+    "level": "easy"
+  },
+  {
+    "id": 10,
+    "en": "Interest",
+    "ru": "проценты, процентный доход, ссудный процент",
+    "def": "the extra money you pay for borrowing, or earn for saving",
+    "level": "medium"
+  },
+  {
+    "id": 11,
+    "en": "To repay/pay back/pay off a loan",
+    "ru": "выплачивать, возвращать кредит",
+    "def": "to give back money that you borrowed",
+    "level": "easy"
+  },
+  {
+    "id": 12,
+    "en": "To pay interest",
+    "ru": "выплачивать проценты",
+    "def": "to pay the extra money charged on money you have borrowed",
+    "level": "medium"
+  },
+  {
+    "id": 13,
+    "en": "Wallet/ purse",
+    "ru": "кошелек",
+    "def": "a small folder you carry your money and cards in",
+    "level": "easy"
+  },
+  {
+    "id": 14,
+    "en": "Fungible",
+    "ru": "взаимозаменяемый",
+    "def": "able to be swapped for another identical item of equal value",
+    "level": "medium"
+  },
+  {
+    "id": 15,
+    "en": "Scarcity",
+    "ru": "нехватка, дефицит",
+    "def": "a situation where there is not enough of something",
+    "level": "medium"
+  },
+  {
+    "id": 16,
+    "en": "Equity stake",
+    "ru": "доля в капитале",
+    "def": "a part of a company that you own by holding shares",
+    "level": "easy"
+  },
+  {
+    "id": 17,
+    "en": "Bank statement",
+    "ru": "выписка из банковского счёта",
+    "def": "a document from the bank listing all the money paid into and out of an account",
+    "level": "easy"
+  },
+  {
+    "id": 18,
+    "en": "Credit card bills",
+    "ru": "выписка по счету кредитной карты  / выписка операций по кредитной карте",
+    "def": "a statement showing what you have spent and owe on your credit card",
+    "level": "medium"
+  },
+  {
+    "id": 19,
+    "en": "To be in credit",
+    "ru": "иметь деньги на счете, иметь положительный остаток на счете",
+    "def": "to have a positive amount of money in your bank account",
+    "level": "hard"
+  },
+  {
+    "id": 20,
+    "en": "To be in the red",
+    "ru": "быть должником;  / иметь отрицательное сальдо  / уйти в минус",
+    "def": "to owe money to the bank because your account has gone below zero",
+    "level": "hard"
+  },
+  {
+    "id": 21,
+    "en": "To be in the black",
+    "ru": "иметь положительный баланс на счету , быть в плюсе, не иметь долгов / задолженности",
+    "def": "to have money in your account and no debt",
+    "level": "hard"
+  },
+  {
+    "id": 22,
+    "en": "Tax evasion",
+    "ru": "уклонение от уплаты налогов",
+    "def": "illegally not paying taxes that you should pay",
+    "level": "easy"
+  },
+  {
+    "id": 23,
+    "en": "Tax avoidance",
+    "ru": "минимизация налогообложения / (снижение суммы выплачиваемых налогов законными средствами, в отличие от прямого уклонения от уплаты налогов)",
+    "def": "legally arranging your money so you pay less tax",
+    "level": "easy"
+  },
+  {
+    "id": 24,
+    "en": "Dividends",
+    "ru": "дивиденды",
+    "def": "the part of a company's profit that is paid to its shareholders",
+    "level": "medium"
+  },
+  {
+    "id": 25,
+    "en": "Shares",
+    "ru": "акции",
+    "def": "equal parts of a company that people can buy to own a piece of it",
+    "level": "easy"
+  },
+  {
+    "id": 26,
+    "en": "Bid price",
+    "ru": "Цена покупки",
+    "def": "the price a buyer is willing to pay for a share",
+    "level": "easy"
+  },
+  {
+    "id": 27,
+    "en": "Offer price",
+    "ru": "Цена продажи",
+    "def": "the price at which something is offered for sale",
+    "level": "easy"
+  },
+  {
+    "id": 28,
+    "en": "Primary market",
+    "ru": "Первичный рынок",
+    "def": "the market where new shares are sold for the first time",
+    "level": "easy"
+  },
+  {
+    "id": 29,
+    "en": "Secondary market",
+    "ru": "Вторичный рынок",
+    "def": "the market where investors buy and sell shares that already exist",
+    "level": "medium"
+  },
+  {
+    "id": 30,
+    "en": "Over-the-counter (OTC) market",
+    "ru": "Внебиржевой рынок",
+    "def": "trading done directly between two parties, not on an official exchange",
+    "level": "medium"
+  },
+  {
+    "id": 31,
+    "en": "Forex",
+    "ru": "международный рынок обмена валют",
+    "def": "the global market where currencies are bought and sold",
+    "level": "easy"
+  },
+  {
+    "id": 32,
+    "en": "Issue of stocks",
+    "ru": "эмиссия акций",
+    "def": "when a company creates and sells new shares",
+    "level": "medium"
+  },
+  {
+    "id": 33,
+    "en": "Nominal value",
+    "ru": "номинальная стоимость акции",
+    "def": "the face value printed on a share, not its market price",
+    "level": "easy"
+  },
+  {
+    "id": 34,
+    "en": "Market price",
+    "ru": "рыночная цена (акции)",
+    "def": "the price at which a share is currently bought and sold",
+    "level": "easy"
+  },
+  {
+    "id": 35,
+    "en": "Automatic trading systems",
+    "ru": "автоматизированные торговые системы",
+    "def": "computer programs that buy and sell shares automatically",
+    "level": "hard"
+  },
+  {
+    "id": 36,
+    "en": "Market makers",
+    "ru": "маркет-мейкеры",
+    "def": "firms that are always ready to buy and sell a share to keep the market active",
+    "level": "easy"
+  },
+  {
+    "id": 37,
+    "en": "Rights issue",
+    "ru": "права на покупку новых акций (для существующих акционеров)",
+    "def": "an offer that lets current shareholders buy new shares, often cheaply",
+    "level": "easy"
+  },
+  {
+    "id": 38,
+    "en": "Buy back shares",
+    "ru": "выкуп акций",
+    "def": "when a company buys its own shares back from investors",
+    "level": "medium"
+  },
+  {
+    "id": 39,
+    "en": "Growth stocks",
+    "ru": "акции роста",
+    "def": "shares of companies that are expected to grow quickly in value",
+    "level": "easy"
+  },
+  {
+    "id": 40,
+    "en": "Own shares (BrE) / Treasury stock (AmE)",
+    "ru": "собственные акции (выкупленные компанией)",
+    "def": "shares that a company has bought back and now holds itself",
+    "level": "easy"
+  },
+  {
+    "id": 41,
+    "en": "Scrip issue / Capitalization issue / Bonus issue",
+    "ru": "бонусная эмиссия (бесплатные акции для акционеров)",
+    "def": "free extra shares given to people who already own shares",
+    "level": "easy"
+  },
+  {
+    "id": 42,
+    "en": "Income stocks",
+    "ru": "доходные акции (с высокими дивидендами)",
+    "def": "shares that pay high, regular dividends",
+    "level": "easy"
+  },
+  {
+    "id": 43,
+    "en": "Value stocks",
+    "ru": "«стоящая акция», недооценённая акция",
+    "def": "shares that look cheaper than the company is really worth",
+    "level": "easy"
+  },
+  {
+    "id": 44,
+    "en": "Defensive stocks",
+    "ru": "защищённая акция",
+    "def": "shares that stay fairly stable even when the economy is weak",
+    "level": "medium"
+  },
+  {
+    "id": 45,
+    "en": "Institutional investors",
+    "ru": "институциональные инвесторы (пенсионные фонды, страховые компании)",
+    "def": "large organizations, like pension funds, that invest very big amounts of money",
+    "level": "medium"
+  },
+  {
+    "id": 46,
+    "en": "Shareholders’ equity / Owners’ equity",
+    "ru": "собственный капитал акционеров",
+    "def": "the money that would be left for the owners if a company paid all its debts",
+    "level": "medium"
+  },
+  {
+    "id": 47,
+    "en": "Recession",
+    "ru": "Рецессия",
+    "def": "a period when the economy gets smaller and business slows down",
+    "level": "medium"
+  },
+  {
+    "id": 48,
+    "en": "Forecast",
+    "ru": "Прогноз",
+    "def": "a statement about what is likely to happen in the future",
+    "level": "medium"
+  },
+  {
+    "id": 49,
+    "en": "Profit margin",
+    "ru": "Чистая прибыль",
+    "def": "the profit left from sales after costs, shown as a percentage",
+    "level": "easy"
+  },
+  {
+    "id": 50,
+    "en": "Pre-tax profit",
+    "ru": "Балансовая прибыль, прибыль до вычета налогов",
+    "def": "a company's profit before tax is taken away",
+    "level": "easy"
+  },
+  {
+    "id": 51,
+    "en": "Annual turnover",
+    "ru": "Годовой оборот",
+    "def": "the total money a company makes from sales in one year",
+    "level": "medium"
+  },
+  {
+    "id": 52,
+    "en": "Downturn",
+    "ru": "Спад деловой активности",
+    "def": "a period when business or the economy gets worse",
+    "level": "medium"
+  },
+  {
+    "id": 53,
+    "en": "Interim period",
+    "ru": "Промежуточный период",
+    "def": "a shorter period inside the full financial year, often half a year",
+    "level": "easy"
+  },
+  {
+    "id": 54,
+    "en": "Shareholders",
+    "ru": "акционеры",
+    "def": "people who own shares in a company",
+    "level": "hard"
+  },
+  {
+    "id": 55,
+    "en": "cash",
+    "ru": "Наличные деньги",
+    "def": "money in the form of coins and notes",
+    "level": "easy"
+  },
+  {
+    "id": 56,
+    "en": "Fix-interested securities",
+    "ru": "ценные бумаги с фиксированным процентом",
+    "def": "investments that pay a fixed rate of interest",
+    "level": "medium"
+  },
+  {
+    "id": 57,
+    "en": "Index-linked securities",
+    "ru": "ценная бумага, привязанная к индексу фондового рынка",
+    "def": "an investment whose value follows a stock market index",
+    "level": "medium"
+  },
+  {
+    "id": 58,
+    "en": "equities",
+    "ru": "акции",
+    "def": "another word for shares, meaning ownership in companies",
+    "level": "medium"
+  },
+  {
+    "id": 59,
+    "en": "Precious metals",
+    "ru": "Драгоценные металлы",
+    "def": "valuable metals like gold and silver that people invest in",
+    "level": "medium"
+  },
+  {
+    "id": 60,
+    "en": "Bankruptcy  / -To go bust",
+    "ru": "банкротство  / -обанкротиться",
+    "def": "when a person or company cannot pay their debts and must stop trading",
+    "level": "medium"
+  },
+  {
+    "id": 61,
+    "en": "Stock market",
+    "ru": "Фондовый рынок",
+    "def": "the place where company shares are bought and sold",
+    "level": "easy"
+  },
+  {
+    "id": 62,
+    "en": "Heavy trading",
+    "ru": "Напряженные торги на бирже",
+    "def": "a time when very many shares are being bought and sold",
+    "level": "easy"
+  },
+  {
+    "id": 63,
+    "en": "Share value",
+    "ru": "Ценность акции",
+    "def": "how much one share of a company is worth",
+    "level": "easy"
+  },
+  {
+    "id": 64,
+    "en": "Struggling company",
+    "ru": "Компания на грани банкротства, разорения",
+    "def": "a company that is having serious money problems",
+    "level": "medium"
+  },
+  {
+    "id": 65,
+    "en": "Strong performance",
+    "ru": "Стабильные хорошие показатели",
+    "def": "very good, steady business results",
+    "level": "medium"
+  },
+  {
+    "id": 66,
+    "en": "Emerging markets",
+    "ru": "Развивающиеся рынки",
+    "def": "the economies of fast-developing countries",
+    "level": "medium"
+  },
+  {
+    "id": 67,
+    "en": "Trading floor",
+    "ru": "Торговая площадка / Торговый зал биржи",
+    "def": "the area of a stock exchange where traders buy and sell",
+    "level": "easy"
+  },
+  {
+    "id": 68,
+    "en": "Equity investment",
+    "ru": "Вложения в акционерный капитал",
+    "def": "putting money into company shares to make a profit",
+    "level": "medium"
+  },
+  {
+    "id": 69,
+    "en": "Trading desk",
+    "ru": "Отдел торговых операций / Рабочее место трейдера",
+    "def": "the desk or team in a bank that buys and sells investments",
+    "level": "easy"
+  },
+  {
+    "id": 70,
+    "en": "To give practical advice",
+    "ru": "Дать практический совет",
+    "def": "to give useful, real-world advice",
+    "level": "hard"
+  },
+  {
+    "id": 71,
+    "en": "To allocate resources",
+    "ru": "распределять ресурсы, выделять ресурсы, направлять ресурсы на что-либо",
+    "def": "to decide how to share out money, time or people for different uses",
+    "level": "medium"
+  },
+  {
+    "id": 72,
+    "en": "To return the favour",
+    "ru": "отплатить любезностью за любезность  / оказать ответную любезность  / отплатить тем же",
+    "def": "to do something kind for someone because they helped you before",
+    "level": "hard"
+  },
+  {
+    "id": 73,
+    "en": "Equity trading",
+    "ru": "Торговля обыкновенными акциями",
+    "def": "the buying and selling of company shares",
+    "level": "easy"
+  },
+  {
+    "id": 74,
+    "en": "Captial gain",
+    "ru": "доход от прироста капитала / доход от продажи капитала",
+    "def": "the profit you make when you sell something for more than you paid",
+    "level": "easy"
+  },
+  {
+    "id": 75,
+    "en": "Return on investment (ROI)",
+    "ru": "Доход от инвестиций / Инвестиционный доход",
+    "def": "the profit you earn compared with the money you invested",
+    "level": "medium"
+  },
+  {
+    "id": 76,
+    "en": "To mitigate risks",
+    "ru": "смягчать [ослаблять] риски",
+    "def": "to make a risk smaller or less harmful",
+    "level": "medium"
+  },
+  {
+    "id": 77,
+    "en": "To hedge risks",
+    "ru": "хеджировать риски",
+    "def": "to protect yourself from losing money by making a balancing investment",
+    "level": "medium"
+  },
+  {
+    "id": 78,
+    "en": "Hedge fund",
+    "ru": "хеджевый фонд (инвестиционный фонд, использующий технику хеджирования для ограничения риска потерь; обычно имеются в виду спекулятивные фонды, использующие производные финансовые инструменты и нацеленные на получение максимальной прибыли при любых условиях)",
+    "def": "a fund that uses risky methods to try to make high profits",
+    "level": "easy"
+  },
+  {
+    "id": 79,
+    "en": "To be pegged to (the dollar)",
+    "ru": "быть привязанным к доллару",
+    "def": "to fix a currency's value to another currency, such as the dollar",
+    "level": "hard"
+  },
+  {
+    "id": 80,
+    "en": "Currency pair",
+    "ru": "валютная пара / В контексте Forex это отношение цены одной валюты к другой; первая валюта называется базовой, вторая — котируемой.",
+    "def": "two currencies that are traded against each other",
+    "level": "easy"
+  },
+  {
+    "id": 81,
+    "en": "Trader",
+    "ru": "трейдер",
+    "def": "a person who buys and sells shares, currencies or other investments",
+    "level": "easy"
+  },
+  {
+    "id": 82,
+    "en": "To impair",
+    "ru": "ослаблять, уменьшать",
+    "def": "to make something weaker or worth less",
+    "level": "easy"
+  },
+  {
+    "id": 83,
+    "en": "Earnings",
+    "ru": "доходы",
+    "def": "the money a company or person makes, especially profit",
+    "level": "medium"
+  },
+  {
+    "id": 84,
+    "en": "determination",
+    "ru": "решимость, целеустремленность",
+    "def": "the strong wish to keep trying until you succeed",
+    "level": "hard"
+  },
+  {
+    "id": 85,
+    "en": "To cope with",
+    "ru": "cправляться с",
+    "def": "to deal successfully with a difficult problem",
+    "level": "medium"
+  },
+  {
+    "id": 86,
+    "en": "Financial analyst",
+    "ru": "финансовый аналитик",
+    "def": "a person whose job is to study money and investments",
+    "level": "medium"
+  },
+  {
+    "id": 87,
+    "en": "Research analyst",
+    "ru": "аналитик рынка акций",
+    "def": "a person who studies companies and their shares for investors",
+    "level": "medium"
+  },
+  {
+    "id": 88,
+    "en": "Derivatives",
+    "ru": "вторичные инструменты, вторичные ценные бумаги, деривативы производные финансовые инструменты, производные ценные бумаги",
+    "def": "investments whose value depends on something else, like shares or oil",
+    "level": "hard"
+  },
+  {
+    "id": 89,
+    "en": "Underlying asset",
+    "ru": "базовый актив",
+    "def": "the asset that a derivative's price is based on",
+    "level": "medium"
+  },
+  {
+    "id": 90,
+    "en": "Deposit account",
+    "ru": "Депозитный счет",
+    "def": "a bank account used to save money and earn interest",
+    "level": "medium"
+  },
+  {
+    "id": 91,
+    "en": "Business sector",
+    "ru": "Бизнес сектор",
+    "def": "a part of the economy made up of similar businesses",
+    "level": "medium"
+  },
+  {
+    "id": 92,
+    "en": "Volatility",
+    "ru": "изменчивость, неустойчивость, непостоянство, нестабильность",
+    "def": "how much and how quickly a price goes up and down",
+    "level": "medium"
+  },
+  {
+    "id": 93,
+    "en": "Bear market",
+    "ru": "медвежий рынок (состояние рынка акций, когда цены акций снижаются в целом)",
+    "def": "a period when share prices keep falling",
+    "level": "easy"
+  },
+  {
+    "id": 94,
+    "en": "Bonds",
+    "ru": "облигации",
+    "def": "loans to a company or government that pay interest and are repaid later",
+    "level": "easy"
+  },
+  {
+    "id": 95,
+    "en": "Yield",
+    "ru": "доходность облигации",
+    "def": "the income you earn from a bond, shown as a percentage",
+    "level": "easy"
+  },
+  {
+    "id": 96,
+    "en": "Maturity date",
+    "ru": "дата погашения (облигации)",
+    "def": "the date when a bond must be paid back",
+    "level": "easy"
+  },
+  {
+    "id": 97,
+    "en": "Risk-free investment",
+    "ru": "безрисковые инвестиции",
+    "def": "an investment with almost no chance of losing money",
+    "level": "medium"
+  },
+  {
+    "id": 98,
+    "en": "Treasury notes",
+    "ru": "Казначейские ноты США (2–10 лет)",
+    "def": "medium-term loans to the US government, usually 2 to 10 years",
+    "level": "easy"
+  },
+  {
+    "id": 99,
+    "en": "Treasury bonds",
+    "ru": "Казначейские облигации США (10–30 лет)",
+    "def": "long-term loans to the US government, usually 10 to 30 years",
+    "level": "easy"
+  },
+  {
+    "id": 100,
+    "en": "Corporate bonds",
+    "ru": "Корпоративные облигации",
+    "def": "bonds that a company sells to borrow money",
+    "level": "medium"
+  },
+  {
+    "id": 101,
+    "en": "Treasury bills",
+    "ru": "Казначейские векселя (краткосрочные)",
+    "def": "short-term loans to the US government",
+    "level": "easy"
+  },
+  {
+    "id": 102,
+    "en": "Zero coupon bonds",
+    "ru": "Бескупонные облигации (продаются со скидкой)",
+    "def": "bonds that pay no interest but are sold cheaply and repaid in full",
+    "level": "medium"
+  },
+  {
+    "id": 103,
+    "en": "Leveraged buyouts",
+    "ru": "Выкуп с использованием заёмных средств (LBO)",
+    "def": "buying a company mostly with borrowed money",
+    "level": "medium"
+  },
+  {
+    "id": 104,
+    "en": "Par value",
+    "ru": "Номинальная стоимость (облигации)",
+    "def": "the face value of a bond, the amount repaid at the end",
+    "level": "easy"
+  },
+  {
+    "id": 105,
+    "en": "Junk bonds",
+    "ru": "Мусорные облигации (высокорисковые)",
+    "def": "high-risk bonds that pay high interest",
+    "level": "easy"
+  },
+  {
+    "id": 106,
+    "en": "Fallen angels",
+    "ru": "«Падшие ангелы» (облигации ранее надёжных компаний)",
+    "def": "bonds of once-strong companies that have dropped to low quality",
+    "level": "easy"
+  },
+  {
+    "id": 107,
+    "en": "Coupon (rate)",
+    "ru": "Купон (процентная ставка по облигации)",
+    "def": "the interest rate that a bond pays",
+    "level": "easy"
+  },
+  {
+    "id": 108,
+    "en": "Floating-rate notes",
+    "ru": "Облигации с плавающей ставкой",
+    "def": "bonds whose interest rate changes over time",
+    "level": "medium"
+  },
+  {
+    "id": 109,
+    "en": "Convertible shares/bonds",
+    "ru": "Конвертируемые облигации (можно обменять на акции)",
+    "def": "bonds that can be exchanged for company shares",
+    "level": "medium"
+  },
+  {
+    "id": 110,
+    "en": "To examine",
+    "ru": "изучать",
+    "def": "to look at something carefully to learn about it",
+    "level": "easy"
+  },
+  {
+    "id": 111,
+    "en": "To soar",
+    "ru": "Подниматься",
+    "def": "to rise very quickly to a high level",
+    "level": "easy"
+  },
+  {
+    "id": 112,
+    "en": "To point",
+    "ru": "Остановиться",
+    "def": "to aim at or show a particular thing or direction",
+    "level": "easy"
+  },
+  {
+    "id": 113,
+    "en": "To level off",
+    "ru": "выровняться",
+    "def": "to stop rising or falling and stay at the same level",
+    "level": "medium"
+  },
+  {
+    "id": 114,
+    "en": "To make a loss",
+    "ru": "Терпеть убытки",
+    "def": "to lose money in business",
+    "level": "hard"
+  },
+  {
+    "id": 115,
+    "en": "To decline",
+    "ru": "ухудшаться",
+    "def": "to become less or worse",
+    "level": "easy"
+  },
+  {
+    "id": 116,
+    "en": "Decline",
+    "ru": "Спад",
+    "def": "a fall or drop in amount or quality",
+    "level": "easy"
+  },
+  {
+    "id": 117,
+    "en": "gain",
+    "ru": "увеличение",
+    "def": "an increase or rise in amount",
+    "level": "easy"
+  },
+  {
+    "id": 118,
+    "en": "drop",
+    "ru": "падение",
+    "def": "a fall in amount or level",
+    "level": "easy"
+  },
+  {
+    "id": 119,
+    "en": "increase",
+    "ru": "Рост, увеличение",
+    "def": "to become larger in amount or number",
+    "level": "medium"
+  },
+  {
+    "id": 120,
+    "en": "To rocket",
+    "ru": "Резко пониматься",
+    "def": "to rise very fast, like a rocket",
+    "level": "easy"
+  },
+  {
+    "id": 121,
+    "en": "To plummet",
+    "ru": "Стремительно падать",
+    "def": "to fall very quickly to a much lower level",
+    "level": "easy"
+  },
+  {
+    "id": 122,
+    "en": "To Double",
+    "ru": "Удваиваться",
+    "def": "to become twice as big",
+    "level": "easy"
+  },
+  {
+    "id": 123,
+    "en": "fall",
+    "ru": "спад",
+    "def": "a drop or decrease in amount",
+    "level": "easy"
+  },
+  {
+    "id": 124,
+    "en": "To halve",
+    "ru": "Уменьшать(ся) наполовину",
+    "def": "to make something half as big, or become half as big",
+    "level": "easy"
+  },
+  {
+    "id": 125,
+    "en": "To Triple",
+    "ru": "Увеличивать(ся) втрое",
+    "def": "to become three times as big",
+    "level": "easy"
+  },
+  {
+    "id": 126,
+    "en": "To recover",
+    "ru": "улучшаться",
+    "def": "to get better after being weak or low",
+    "level": "easy"
+  },
+  {
+    "id": 127,
+    "en": "decrease",
+    "ru": "снижение",
+    "def": "a fall in amount or number",
+    "level": "medium"
+  },
+  {
+    "id": 128,
+    "en": "To fluctuate",
+    "ru": "колебаться",
+    "def": "to keep going up and down in an irregular way",
+    "level": "easy"
+  },
+  {
+    "id": 129,
+    "en": "To Improve",
+    "ru": "Улучшаться",
+    "def": "to get better",
+    "level": "easy"
+  },
+  {
+    "id": 130,
+    "en": "To Peak",
+    "ru": "Достигать максимума",
+    "def": "to reach the highest point before going down",
+    "level": "easy"
+  },
+  {
+    "id": 131,
+    "en": "To rise",
+    "ru": "расти",
+    "def": "to go up or increase",
+    "level": "easy"
+  },
+  {
+    "id": 132,
+    "en": "To jump",
+    "ru": "Резко подняться",
+    "def": "to go up suddenly by a large amount",
+    "level": "easy"
+  },
+  {
+    "id": 133,
+    "en": "Credit crunch",
+    "ru": "Ограничение кредита",
+    "def": "a time when banks suddenly make it hard to borrow money",
+    "level": "easy"
+  },
+  {
+    "id": 134,
+    "en": "Blue chip stocks",
+    "ru": "акции, дающие высокие дивиденды",
+    "def": "shares of large, well-known and reliable companies",
+    "level": "medium"
+  },
+  {
+    "id": 135,
+    "en": "entrepreneur",
+    "ru": "предприниматель",
+    "def": "a person who starts their own business and takes risks",
+    "level": "hard"
+  },
+  {
+    "id": 136,
+    "en": "tycoon",
+    "ru": "Финансовый магнат",
+    "def": "a very rich and powerful business person",
+    "level": "easy"
+  },
+  {
+    "id": 137,
+    "en": "To convince",
+    "ru": "убеждать",
+    "def": "to make someone believe or agree to something",
+    "level": "easy"
+  },
+  {
+    "id": 138,
+    "en": "On-the-spot",
+    "ru": "незамедлительно",
+    "def": "done immediately, at the place where something happens",
+    "level": "hard"
+  },
+  {
+    "id": 139,
+    "en": "Blue chip companies",
+    "ru": "«голубые фишки»",
+    "def": "large, well-known and financially strong companies",
+    "level": "medium"
+  },
+  {
+    "id": 140,
+    "en": "To default on (a debt)",
+    "ru": "Не выполнить своих обязательств по долгу/прекратить выплаты по (кредиту)",
+    "def": "to fail to pay back a debt as agreed",
+    "level": "medium"
+  },
+  {
+    "id": 141,
+    "en": "To finance/fund projects",
+    "ru": "Финансировать проекты",
+    "def": "to provide the money needed for projects",
+    "level": "easy"
+  },
+  {
+    "id": 142,
+    "en": "Risk-return trade-off",
+    "ru": "соотношение между доходностью и уровнем риска (чем выше доходность, тем больше риск, и наоборот) / дилемма риск-доход",
+    "def": "the idea that a chance of higher profit comes with higher risk",
+    "level": "medium"
+  },
+  {
+    "id": 143,
+    "en": "Borrower",
+    "ru": "Заемщик, должник",
+    "def": "a person or company that borrows money",
+    "level": "medium"
+  },
+  {
+    "id": 144,
+    "en": "Lender",
+    "ru": "Кредитор, заимодатель",
+    "def": "a person or company that lends money",
+    "level": "easy"
+  },
+  {
+    "id": 145,
+    "en": "To owe",
+    "ru": "Быть должным",
+    "def": "to have to pay money back to someone",
+    "level": "easy"
+  },
+  {
+    "id": 146,
+    "en": "Insurance company",
+    "ru": "Страховая компания",
+    "def": "a company you pay so that it will cover your losses if something bad happens",
+    "level": "medium"
+  },
+  {
+    "id": 147,
+    "en": "Mutual insurance company",
+    "ru": "компания взаимного страхования",
+    "def": "an insurance company owned by its customers, not by shareholders",
+    "level": "medium"
+  },
+  {
+    "id": 148,
+    "en": "Pension fund",
+    "ru": "Пенсионный фонд",
+    "def": "a fund that collects money to pay people when they retire",
+    "level": "easy"
+  },
+  {
+    "id": 149,
+    "en": "Mutual funds",
+    "ru": "инвестиционный фонд открытого типа; / фонд совместного инвестирования / паевой инвестиционный фонд",
+    "def": "a fund that pools many people's money to invest together",
+    "level": "easy"
+  },
+  {
+    "id": 150,
+    "en": "Currency market",
+    "ru": "Валютный рынок",
+    "def": "the market where currencies are bought and sold",
+    "level": "medium"
+  },
+  {
+    "id": 151,
+    "en": "Commodity market",
+    "ru": "Сырьевой рынок",
+    "def": "the market where raw materials like oil and metals are traded",
+    "level": "medium"
+  },
+  {
+    "id": 152,
+    "en": "Commodities exchange",
+    "ru": "Сырьевая биржа",
+    "def": "an exchange where raw materials are bought and sold",
+    "level": "medium"
+  },
+  {
+    "id": 153,
+    "en": "Financial market",
+    "ru": "Финансовый рынок",
+    "def": "any market where money, shares, bonds or currencies are traded",
+    "level": "medium"
+  },
+  {
+    "id": 154,
+    "en": "Organized exchange",
+    "ru": "Организованная биржа, фондовая биржа",
+    "def": "an official, regulated market such as a stock exchange",
+    "level": "medium"
+  },
+  {
+    "id": 155,
+    "en": "Counterparty",
+    "ru": "контрагент",
+    "def": "the other person or company on the opposite side of a deal",
+    "level": "hard"
+  },
+  {
+    "id": 156,
+    "en": "Clearinghouse",
+    "ru": "клиринговая палата, расчетная палата",
+    "def": "an organization that settles trades between buyers and sellers safely",
+    "level": "hard"
+  },
+  {
+    "id": 157,
+    "en": "Clearing",
+    "ru": "клиринг, безналичные расчёты между банками",
+    "def": "the process of settling payments between banks",
+    "level": "medium"
+  },
+  {
+    "id": 158,
+    "en": "Centralized exchanges",
+    "ru": "централизованные биржи",
+    "def": "exchanges where all trading goes through one central organization",
+    "level": "medium"
+  },
+  {
+    "id": 159,
+    "en": "Settlement",
+    "ru": "расчеты по сделкам",
+    "def": "the final step where money and assets actually change hands after a trade",
+    "level": "medium"
+  },
+  {
+    "id": 160,
+    "en": "Retail investors",
+    "ru": "частные инвесторы",
+    "def": "ordinary, private people who invest small amounts",
+    "level": "medium"
+  },
+  {
+    "id": 161,
+    "en": "Listed securities",
+    "ru": "листинговые ценные бумаги, зарегистрированные на бирже [допущенные на биржу] ценные бумаги (ценные бумаги, которые удовлетворяют определенным требованиям и включены в торги на конкретной бирже)",
+    "def": "shares or bonds that are officially allowed to be traded on an exchange",
+    "level": "medium"
+  },
+  {
+    "id": 162,
+    "en": "Illiquid",
+    "ru": "неликвидный, низколиквидные",
+    "def": "hard to sell quickly for cash without losing value",
+    "level": "medium"
+  },
+  {
+    "id": 163,
+    "en": "Market capitalization",
+    "ru": "рыночная капитализация",
+    "def": "the total value of all of a company's shares",
+    "level": "medium"
+  },
+  {
+    "id": 164,
+    "en": "Futures",
+    "ru": "Фьючерсы",
+    "def": "contracts to buy or sell something at a set price on a future date",
+    "level": "easy"
+  },
+  {
+    "id": 165,
+    "en": "Financial futures",
+    "ru": "финансовые фьючерсы",
+    "def": "futures contracts based on financial products like shares or interest rates",
+    "level": "medium"
+  },
+  {
+    "id": 166,
+    "en": "Currency futures",
+    "ru": "валютные фьючерсы",
+    "def": "contracts to buy or sell a currency on a future date at a set price",
+    "level": "medium"
+  },
+  {
+    "id": 167,
+    "en": "Stock futures",
+    "ru": "фьючерсы на акции",
+    "def": "futures contracts based on company shares",
+    "level": "easy"
+  },
+  {
+    "id": 168,
+    "en": "Stock index futures",
+    "ru": "фьючерсы на фондовые индексы",
+    "def": "futures contracts based on a stock market index",
+    "level": "medium"
+  },
+  {
+    "id": 169,
+    "en": "Interest rate futures",
+    "ru": "Фьючерсы на процентные ставки",
+    "def": "futures contracts based on future interest rates",
+    "level": "medium"
+  },
+  {
+    "id": 170,
+    "en": "Commodities",
+    "ru": "товары (сырьевые активы)",
+    "def": "raw materials like oil, gold and wheat that are traded",
+    "level": "hard"
+  },
+  {
+    "id": 171,
+    "en": "Forward contracts",
+    "ru": "Форвардные контракты",
+    "def": "private contracts to buy or sell something later at a fixed price",
+    "level": "medium"
+  },
+  {
+    "id": 172,
+    "en": "Options",
+    "ru": "Опционы",
+    "def": "contracts that give the right, but not the duty, to buy or sell later",
+    "level": "easy"
+  },
+  {
+    "id": 173,
+    "en": "Call option",
+    "ru": "Опцион на покупку",
+    "def": "the right to buy something at a set price within a set time",
+    "level": "easy"
+  },
+  {
+    "id": 174,
+    "en": "Put option",
+    "ru": "Опцион на продажу",
+    "def": "the right to sell something at a set price within a set time",
+    "level": "easy"
+  },
+  {
+    "id": 175,
+    "en": "To bail-in",
+    "ru": "вовлекать держателей облигаций/вкладчиков в процесс финансового оздоровления банка",
+    "def": "to rescue a failing bank using money from its own investors and savers",
+    "level": "easy"
+  },
+  {
+    "id": 176,
+    "en": "To bail-out",
+    "ru": "Оказывать финансовую помощь бедствующей компании",
+    "def": "to give money to rescue a company or bank that is in trouble",
+    "level": "easy"
+  },
+  {
+    "id": 177,
+    "en": "Bailout",
+    "ru": "спасение (испытывающего затруднения предприятия);  / вывод из кризиса (бедствующей компании);  / помощь несостоятельному предприятию",
+    "def": "money given by a government or others to save a failing company",
+    "level": "easy"
+  },
+  {
+    "id": 178,
+    "en": "Bail-in",
+    "ru": "реструктуризация долговых обязательств (компании или страны, попавшей в трудное положение, с привлечением частного капитала, а не государственных средств);  / конвертация долга в собственный капитал; вовлечение держателей облигаций/вкладчиков в процесс финансового оздоровления банка",
+    "def": "rescuing a bank by making its investors and savers cover the losses",
+    "level": "easy"
+  },
+  {
+    "id": 179,
+    "en": "Sub-prime borrowers",
+    "ru": "Субстандартый заемщик",
+    "def": "borrowers with poor credit who are more likely to fail to repay loans",
+    "level": "medium"
+  },
+  {
+    "id": 180,
+    "en": "CDO (collaterised debt obligation)",
+    "ru": "обеспеченное залогом обязательство",
+    "def": "a complex investment made by bundling many debts together",
+    "level": "easy"
+  },
+  {
+    "id": 181,
+    "en": "Collateral",
+    "ru": "залог, обеспечение",
+    "def": "something valuable you promise to give up if you cannot repay a loan",
+    "level": "medium"
+  },
+  {
+    "id": 182,
+    "en": "Sales figures",
+    "ru": "данные о продаже",
+    "def": "numbers that show how much a company has sold",
+    "level": "easy"
+  },
+  {
+    "id": 183,
+    "en": "Turnover",
+    "ru": "(товаро)оборот",
+    "def": "the total amount of money a business makes from sales",
+    "level": "medium"
+  },
+  {
+    "id": 184,
+    "en": "Sales growth",
+    "ru": "рост объема продаж",
+    "def": "the increase in how much a company sells over time",
+    "level": "easy"
+  },
+  {
+    "id": 185,
+    "en": "Sales forecast",
+    "ru": "прогноз объёма сбыта; прогноз объёма продаж",
+    "def": "a guess of how much a company will sell in the future",
+    "level": "easy"
+  },
+  {
+    "id": 186,
+    "en": "Direct costs",
+    "ru": "Прямые издержки",
+    "def": "costs that are directly linked to making a product",
+    "level": "easy"
+  },
+  {
+    "id": 187,
+    "en": "Fixed costs",
+    "ru": "Постоянные расходы, фиксированные расходы",
+    "def": "costs that stay the same however much you produce, such as rent",
+    "level": "easy"
+  },
+  {
+    "id": 188,
+    "en": "Variable costs",
+    "ru": "Переменные расходы/затраты / Текущие расходы",
+    "def": "costs that change depending on how much you produce",
+    "level": "easy"
+  },
+  {
+    "id": 189,
+    "en": "Costs of goods sold (COGS)",
+    "ru": "себестоимость реализованной продукции (прямые затраты труда и материалов, производственные накладные расходы); затраты на реализацию",
+    "def": "the direct cost of making the goods that a company sells",
+    "level": "hard"
+  },
+  {
+    "id": 190,
+    "en": "Indirect costs, overheads",
+    "ru": "Непрямые затраты / Косвенные издержки",
+    "def": "costs not linked to one product, such as office and management expenses",
+    "level": "hard"
+  },
+  {
+    "id": 191,
+    "en": "Expenses",
+    "ru": "Издержки, расходы",
+    "def": "the money a business spends to operate",
+    "level": "medium"
+  },
+  {
+    "id": 192,
+    "en": "Expenditures",
+    "ru": "Расходы, издержки",
+    "def": "amounts of money that are spent",
+    "level": "hard"
+  },
+  {
+    "id": 193,
+    "en": "Selling price",
+    "ru": "Цена продажи",
+    "def": "the price at which a product is sold to customers",
+    "level": "easy"
+  },
+  {
+    "id": 194,
+    "en": "Direct production  costs",
+    "ru": "Прямые затраты на производство",
+    "def": "the direct costs of making a product",
+    "level": "medium"
+  },
+  {
+    "id": 195,
+    "en": "Gross margin",
+    "ru": "Валовая прибыль",
+    "def": "sales income minus the direct cost of the goods sold",
+    "level": "easy"
+  },
+  {
+    "id": 196,
+    "en": "Total costs",
+    "ru": "Совокупные издержки, суммарные издержки",
+    "def": "all the costs of a business added together",
+    "level": "easy"
+  },
+  {
+    "id": 197,
+    "en": "Net margin, profit marging, mark-up",
+    "ru": "Чистая прибыль",
+    "def": "the final profit left after all costs, often shown as a percentage",
+    "level": "hard"
+  },
+  {
+    "id": 198,
+    "en": "To make a profit",
+    "ru": "получать прибыль; извлекать прибыль",
+    "def": "to earn more money than you spend",
+    "level": "hard"
+  },
+  {
+    "id": 199,
+    "en": "To break even",
+    "ru": "покрывать расходы; работать на уровне самоокупаемости",
+    "def": "to make just enough money to cover your costs, with no profit or loss",
+    "level": "medium"
+  },
+  {
+    "id": 200,
+    "en": "To reach a break-even point",
+    "ru": "Достигнуть точку безубыточности / Точку самоокупаемости",
+    "def": "to reach the point where income exactly equals costs",
+    "level": "hard"
+  },
+  {
+    "id": 201,
+    "en": "Loss-making",
+    "ru": "Убыточный",
+    "def": "describing a business that is losing money",
+    "level": "hard"
+  },
+  {
+    "id": 202,
+    "en": "Loss leader",
+    "ru": "товар, продаваемый с убытком с целью привлечения покупателей / товар-приманка",
+    "def": "a product sold cheaply, even at a loss, to attract customers",
+    "level": "easy"
+  },
+  {
+    "id": 203,
+    "en": "Money-spinner/cash cow",
+    "ru": "доходное место пользующийся спросом товар",
+    "def": "a product or business that makes a lot of money easily",
+    "level": "hard"
+  },
+  {
+    "id": 204,
+    "en": "To underspend",
+    "ru": "потратить меньше, чем есть того позволяет бюджет",
+    "def": "to spend less money than your budget allows",
+    "level": "easy"
+  },
+  {
+    "id": 205,
+    "en": "Economy of scale",
+    "ru": "Эффект масштаба",
+    "def": "saving money on each item by producing in large amounts",
+    "level": "medium"
+  },
+  {
+    "id": 206,
+    "en": "Experience/learning curve",
+    "ru": "кривая роста общей эффективности (производства, распространения, сбыта и т.п., с ростом объёма производства)",
+    "def": "the way costs fall as workers gain more experience over time",
+    "level": "medium"
+  },
+  {
+    "id": 207,
+    "en": "Invoicing/billing",
+    "ru": "Выставление/оформление счетов",
+    "def": "the work of preparing and sending bills to customers",
+    "level": "medium"
+  },
+  {
+    "id": 208,
+    "en": "Trade credit",
+    "ru": "Торговый кредит",
+    "def": "an agreement that lets a business buy now and pay the supplier later",
+    "level": "easy"
+  },
+  {
+    "id": 209,
+    "en": "To pay upfront",
+    "ru": "Выплачивать аванс",
+    "def": "to pay for something before you receive it",
+    "level": "medium"
+  },
+  {
+    "id": 210,
+    "en": "Credit policy",
+    "ru": "Кредитная политика",
+    "def": "a company's rules about how much time it gives customers to pay",
+    "level": "easy"
+  },
+  {
+    "id": 211,
+    "en": "Payment terms",
+    "ru": "Условия платежа / Сроки оплаты",
+    "def": "the rules about when and how a bill must be paid",
+    "level": "easy"
+  },
+  {
+    "id": 212,
+    "en": "Cash flow",
+    "ru": "Движение наличных средств",
+    "def": "the movement of money into and out of a business",
+    "level": "easy"
+  },
+  {
+    "id": 213,
+    "en": "Debtors",
+    "ru": "Должники",
+    "def": "people or companies that owe money to a business",
+    "level": "easy"
+  },
+  {
+    "id": 214,
+    "en": "Creditors",
+    "ru": "Кредиторы",
+    "def": "people or companies that a business owes money to",
+    "level": "medium"
+  },
+  {
+    "id": 215,
+    "en": "Accounts receivable/receivables",
+    "ru": "дебиторская задолженность;  / счета дебиторов;  / дебитор по расчёту",
+    "def": "money that customers owe to a business",
+    "level": "medium"
+  },
+  {
+    "id": 216,
+    "en": "Accounts payable/payables",
+    "ru": "кредиторская задолженность / счёт к оплате / счёт кредитора",
+    "def": "money that a business owes to its suppliers",
+    "level": "medium"
+  },
+  {
+    "id": 217,
+    "en": "To write off debts",
+    "ru": "Списывать долги",
+    "def": "to accept that a debt will not be paid and remove it from the accounts",
+    "level": "hard"
+  },
+  {
+    "id": 218,
+    "en": "Current assets",
+    "ru": "Оборотные активы",
+    "def": "things a company owns that can quickly be turned into cash",
+    "level": "easy"
+  },
+  {
+    "id": 219,
+    "en": "Fixed assets",
+    "ru": "Основные средства, фиксированный актив",
+    "def": "things a company owns for a long time, such as buildings and machines",
+    "level": "easy"
+  },
+  {
+    "id": 220,
+    "en": "Intangible assets",
+    "ru": "Неосязаемые активы",
+    "def": "valuable things a company owns that you cannot touch, such as a brand",
+    "level": "medium"
+  },
+  {
+    "id": 221,
+    "en": "Tangible assets",
+    "ru": "Осязаемые активы",
+    "def": "physical things a company owns, such as equipment and stock",
+    "level": "medium"
+  },
+  {
+    "id": 222,
+    "en": "Going concern",
+    "ru": "Непрерывно действующее предприятия",
+    "def": "a company that is healthy enough to keep operating into the future",
+    "level": "easy"
+  },
+  {
+    "id": 223,
+    "en": "Goodwill",
+    "ru": "Нематериальные активы / (включая клиентуру, деловые связи, репутацию и т.д.)",
+    "def": "the extra value of a company's name, customers and reputation",
+    "level": "medium"
+  },
+  {
+    "id": 224,
+    "en": "Depreciation/amortization",
+    "ru": "Амортизация",
+    "def": "the loss of value of an asset over time, spread across the years",
+    "level": "hard"
+  },
+  {
+    "id": 225,
+    "en": "To write down",
+    "ru": "Производить частичное списание со счета",
+    "def": "to reduce the recorded value of an asset in the accounts",
+    "level": "medium"
+  },
+  {
+    "id": 226,
+    "en": "А write off (equipment)",
+    "ru": "Списывание со счета",
+    "def": "removing an asset from the accounts because it has no value left",
+    "level": "medium"
+  },
+  {
+    "id": 227,
+    "en": "Book value",
+    "ru": "Балансовая стоимость",
+    "def": "the value of an asset as shown in a company's accounts",
+    "level": "easy"
+  },
+  {
+    "id": 228,
+    "en": "Current liabilities",
+    "ru": "Текущие пассивы",
+    "def": "debts that a company must pay within one year",
+    "level": "medium"
+  },
+  {
+    "id": 229,
+    "en": "Long-term liabilities",
+    "ru": "Долгосрочные пассивы",
+    "def": "debts that a company will pay back over more than one year",
+    "level": "medium"
+  },
+  {
+    "id": 230,
+    "en": "Financial year",
+    "ru": "Финансовый год",
+    "def": "the 12-month period a company uses for its accounts",
+    "level": "easy"
+  },
+  {
+    "id": 231,
+    "en": "Balance sheet",
+    "ru": "Баланс",
+    "def": "a financial report showing what a company owns and what it owes",
+    "level": "easy"
+  },
+  {
+    "id": 232,
+    "en": "Accountancy firms",
+    "ru": "Бухгалтерские фирмы",
+    "def": "companies that check and prepare other companies' accounts",
+    "level": "medium"
+  },
+  {
+    "id": 233,
+    "en": "Auditors",
+    "ru": "Аудиторы",
+    "def": "people whose job is to officially check a company's accounts",
+    "level": "medium"
+  },
+  {
+    "id": 234,
+    "en": "To give a true and fair view",
+    "ru": "Предоставлять правдивый и точные взгляд/правдивое и беспристрастное отражение",
+    "def": "to show accounts that are honest and accurate",
+    "level": "hard"
+  },
+  {
+    "id": 235,
+    "en": "Creative accounting/window dressing",
+    "ru": "Причесывание баланса / Создание видимости высокой ликвидности",
+    "def": "making accounts look better than the real situation is",
+    "level": "medium"
+  },
+  {
+    "id": 236,
+    "en": "Profit and loss account",
+    "ru": "Отчет о прибылях и убытка",
+    "def": "a report showing a company's income, costs and profit",
+    "level": "hard"
+  },
+  {
+    "id": 237,
+    "en": "Accounting standards/rules",
+    "ru": "Стандарты бухгалтерской отчетности",
+    "def": "the official rules companies must follow when preparing accounts",
+    "level": "medium"
+  },
+  {
+    "id": 238,
+    "en": "Pre-tax loss",
+    "ru": "Убытки до налогообложения",
+    "def": "a loss made by a company before tax is counted",
+    "level": "easy"
+  },
+  {
+    "id": 239,
+    "en": "Exceptional profit",
+    "ru": "Непредвиденный доход",
+    "def": "an unusual, one-time profit that is not part of normal business",
+    "level": "medium"
+  },
+  {
+    "id": 240,
+    "en": "Exceptional loss",
+    "ru": "Непредвиденные убытки",
+    "def": "an unusual, one-time loss that is not part of normal business",
+    "level": "medium"
+  },
+  {
+    "id": 241,
+    "en": "Bottom line",
+    "ru": "Чистая прибыль",
+    "def": "the final profit or loss figure at the end of the accounts",
+    "level": "easy"
+  },
+  {
+    "id": 242,
+    "en": "Capital",
+    "ru": "Капитал",
+    "def": "the money used to start or run a business",
+    "level": "easy"
+  },
+  {
+    "id": 243,
+    "en": "To raise capital/funds",
+    "ru": "Привлечь инвестиции",
+    "def": "to get money to invest in a business",
+    "level": "medium"
+  },
+  {
+    "id": 244,
+    "en": "IPO/Initial Public Offering",
+    "ru": "первичное размещение акций",
+    "def": "the first time a company sells its shares to the public",
+    "level": "easy"
+  },
+  {
+    "id": 245,
+    "en": "To launch an IPO",
+    "ru": "провести первичное размещение акций",
+    "def": "to sell a company's shares to the public for the first time",
+    "level": "hard"
+  },
+  {
+    "id": 246,
+    "en": "To float shares",
+    "ru": "впервые выпустить акции для открытой продажи",
+    "def": "to sell a company's shares on the stock market for the first time",
+    "level": "medium"
+  },
+  {
+    "id": 247,
+    "en": "Floatation",
+    "ru": "первичный выпуск акций",
+    "def": "the first sale of a company's shares to the public",
+    "level": "medium"
+  },
+  {
+    "id": 248,
+    "en": "Due diligence",
+    "ru": "«должная добросовестность» (процедура составления объективного представления об объекте инвестирования)",
+    "def": "carefully checking a company before buying it or investing in it",
+    "level": "easy"
+  },
+  {
+    "id": 249,
+    "en": "To underwrite",
+    "ru": "гарантировать размещение (займа, ценных бумаг)",
+    "def": "to promise to buy any shares that are not sold, in return for a fee",
+    "level": "easy"
+  },
+  {
+    "id": 250,
+    "en": "To publish a prospectus",
+    "ru": "выпустить публикацию об организации акционерного общества (с целью привлечения подписчиков на акции)",
+    "def": "to publish a document inviting people to buy a company's shares",
+    "level": "hard"
+  },
+  {
+    "id": 251,
+    "en": "Share capital",
+    "ru": "Акционерный капитал",
+    "def": "money a company raises by selling shares",
+    "level": "easy"
+  },
+  {
+    "id": 252,
+    "en": "Loan capital",
+    "ru": "Заемные капитал",
+    "def": "money a company raises by borrowing",
+    "level": "easy"
+  },
+  {
+    "id": 253,
+    "en": "Put up money",
+    "ru": "Вкладывать деньги",
+    "def": "to provide money for a business or project",
+    "level": "medium"
+  },
+  {
+    "id": 254,
+    "en": "Venture capital",
+    "ru": "Венчурный капитал / Капитал, вложенный в новое предприятие, связанное с риском",
+    "def": "money invested in new, risky businesses in the hope of high returns",
+    "level": "medium"
+  },
+  {
+    "id": 255,
+    "en": "Venture capitalist",
+    "ru": "вкладчик в спекулятивное предприятие; вкладчик капитала в рискованное предприятие; вкладчик капитала в спекулятивное предприятие  / венчурный инвестор",
+    "def": "a person who invests money in new, risky businesses",
+    "level": "medium"
+  },
+  {
+    "id": 256,
+    "en": "Indebtedness",
+    "ru": "Задолженность",
+    "def": "the state of owing money",
+    "level": "hard"
+  },
+  {
+    "id": 257,
+    "en": "Principal",
+    "ru": "сумма займа без процента  / номинальная стоимость облигации",
+    "def": "the original amount of a loan, not counting interest",
+    "level": "medium"
+  },
+  {
+    "id": 258,
+    "en": "Leverage",
+    "ru": "Финансовый рычаг",
+    "def": "using borrowed money to try to increase your profits",
+    "level": "medium"
+  },
+  {
+    "id": 259,
+    "en": "Highly-leveraged/highly-geared company",
+    "ru": "компания с преобладанием в капитале предприятия ценных бумаг с фиксированным доходом/с большой долей заёмных средств",
+    "def": "a company that has borrowed a very large amount compared with its own money",
+    "level": "hard"
+  },
+  {
+    "id": 260,
+    "en": "Overleveraged company",
+    "ru": "Компания с избыточной задолженностью",
+    "def": "a company that has borrowed too much money",
+    "level": "medium"
+  },
+  {
+    "id": 261,
+    "en": "Distributed earnings/profits",
+    "ru": "Распределенная прибыль",
+    "def": "profit that is paid out to shareholders",
+    "level": "medium"
+  },
+  {
+    "id": 262,
+    "en": "Retained earnings/profits",
+    "ru": "Нераспределенная прибыль",
+    "def": "profit that a company keeps instead of paying it to shareholders",
+    "level": "medium"
+  },
+  {
+    "id": 263,
+    "en": "Cash reserve",
+    "ru": "Резерв денежной наличности / Ликвидный резерв",
+    "def": "money a company keeps ready for emergencies",
+    "level": "easy"
+  },
+  {
+    "id": 264,
+    "en": "Debt burden",
+    "ru": "Налоговое время",
+    "def": "the heavy weight of having a lot of debt to repay",
+    "level": "easy"
+  },
+  {
+    "id": 265,
+    "en": "Debt servicing",
+    "ru": "Обслуживание долга",
+    "def": "paying the interest and repayments on a debt",
+    "level": "easy"
+  },
+  {
+    "id": 266,
+    "en": "Debt default",
+    "ru": "нарушение долговых обязательств",
+    "def": "failing to pay back a debt as agreed",
+    "level": "easy"
+  },
+  {
+    "id": 267,
+    "en": "To restructure/reschedule a debt",
+    "ru": "Реструктурировать долг",
+    "def": "to change a debt agreement to make it easier to repay",
+    "level": "easy"
+  },
+  {
+    "id": 268,
+    "en": "To service a debt",
+    "ru": "Обслуживать долг",
+    "def": "to pay the regular interest and repayments on a debt",
+    "level": "hard"
+  },
+  {
+    "id": 269,
+    "en": "Ailing/troubled/sick company",
+    "ru": "компания, испытывающая финансовые трудности",
+    "def": "a company that is in poor financial health",
+    "level": "easy"
+  },
+  {
+    "id": 270,
+    "en": "To turn round companies",
+    "ru": "улучшить финансовое состояние компании",
+    "def": "to make a failing company healthy and profitable again",
+    "level": "hard"
+  },
+  {
+    "id": 271,
+    "en": "Takeover bid",
+    "ru": "Предложение о поглощении",
+    "def": "an offer to buy control of another company",
+    "level": "easy"
+  },
+  {
+    "id": 272,
+    "en": "Collapse",
+    "ru": "Банкротство, разорение",
+    "def": "the sudden failure of a company",
+    "level": "medium"
+  },
+  {
+    "id": 273,
+    "en": "Recovery",
+    "ru": "Улучшение, восстановление, оживление",
+    "def": "a return to good health after a difficult period",
+    "level": "medium"
+  },
+  {
+    "id": 274,
+    "en": "To file for bankruptcy",
+    "ru": "заявлять о несостоятельности; заявлять о банкротстве",
+    "def": "to officially declare in court that you cannot pay your debts",
+    "level": "hard"
+  },
+  {
+    "id": 275,
+    "en": "To go into administration",
+    "ru": "быть переданным во внешнее управление; перейти в руки ликвидатора (о предприятии при банкротстве) / вводить внешнее управление  / быть переданным в управление временной администрации / судебному распорядителю",
+    "def": "to be put under outside management because of money problems",
+    "level": "hard"
+  },
+  {
+    "id": 276,
+    "en": "Administrator",
+    "ru": "лицо, назначенное судом для административного управления",
+    "def": "a person appointed to run a company that is in trouble",
+    "level": "hard"
+  },
+  {
+    "id": 277,
+    "en": "To go into liquidation/receivership",
+    "ru": "приступить к ликвидации; обанкротиться; прекратить существование",
+    "def": "to close down a company and sell everything to pay its debts",
+    "level": "hard"
+  },
+  {
+    "id": 278,
+    "en": "Receivers",
+    "ru": "Судебный исполнитель",
+    "def": "people appointed to take control of a failing company's assets",
+    "level": "medium"
+  },
+  {
+    "id": 279,
+    "en": "Insolvent",
+    "ru": "неплатёжеспособный",
+    "def": "unable to pay your debts",
+    "level": "medium"
+  },
+  {
+    "id": 280,
+    "en": "To cease trading",
+    "ru": "Прекратить деятельность",
+    "def": "to stop doing business",
+    "level": "medium"
+  },
+  {
+    "id": 281,
+    "en": "To be wound up",
+    "ru": "Быть ликвидированным",
+    "def": "to be closed down, with assets sold to pay debts",
+    "level": "hard"
+  },
+  {
+    "id": 282,
+    "en": "To go bankrupt",
+    "ru": "Обанкротиться, стать банкротом (доля в бизнесе)",
+    "def": "to become unable to pay your debts and be declared bankrupt",
+    "level": "medium"
+  },
+  {
+    "id": 283,
+    "en": "Holding stake",
+    "ru": "Доля",
+    "def": "a part of a company that someone owns",
+    "level": "easy"
+  },
+  {
+    "id": 284,
+    "en": "Majority stake/interest/holding",
+    "ru": "Контрольный пакет акций",
+    "def": "owning more than half of a company's shares",
+    "level": "easy"
+  },
+  {
+    "id": 285,
+    "en": "Minority stake/interest/holding",
+    "ru": "второстепенное участие в капитале; второстепенное участие; меньшая доля /  миноритарный пакет акций",
+    "def": "owning less than half of a company's shares",
+    "level": "easy"
+  },
+  {
+    "id": 286,
+    "en": "Alliance",
+    "ru": "Альянс",
+    "def": "an agreement between companies to work together",
+    "level": "medium"
+  },
+  {
+    "id": 287,
+    "en": "Joint venture",
+    "ru": "Совместное предприятие",
+    "def": "a business that two companies start and own together",
+    "level": "easy"
+  },
+  {
+    "id": 288,
+    "en": "To merge",
+    "ru": "Сливаться",
+    "def": "to join two companies into one",
+    "level": "easy"
+  },
+  {
+    "id": 289,
+    "en": "Merger",
+    "ru": "Слияние",
+    "def": "the joining of two companies into one",
+    "level": "easy"
+  },
+  {
+    "id": 290,
+    "en": "To acquire/take over",
+    "ru": "Поглощать (компанию)",
+    "def": "to take control of another company by buying it",
+    "level": "easy"
+  },
+  {
+    "id": 291,
+    "en": "Takeover/acquisition",
+    "ru": "Поглощение",
+    "def": "buying and taking control of another company",
+    "level": "medium"
+  },
+  {
+    "id": 292,
+    "en": "White knight",
+    "ru": "белый рыцарь дружественный инвестор, который делает новое, более выгодное, предложение о поглощении компании, уже являющейся объектом попытки враждебного поглощения со стороны \"черного рыцаря\"",
+    "def": "a friendly company that rescues another from an unwanted takeover",
+    "level": "easy"
+  },
+  {
+    "id": 293,
+    "en": "Poison pill",
+    "ru": "ядовитая пилюля (любые методы борьбы с враждебным поглощением компании; в случае попытки враждебного поглощения компания-цель может принять на себя обязательства, которые сделают такую операцию чрезмерно дорогостоящей (напр., это может быть выпуск новых привилегированных акций, погашаемых по высокой цене в случае поглощения компании, дорогостоящая система бонусов, др.)",
+    "def": "a tactic a company uses to make itself too expensive to take over",
+    "level": "easy"
+  },
+  {
+    "id": 294,
+    "en": "Friendly takeover",
+    "ru": "Дружественное поглощениe",
+    "def": "a takeover that the target company agrees to",
+    "level": "medium"
+  },
+  {
+    "id": 295,
+    "en": "Hostile takeover",
+    "ru": "Враждебное поглощение",
+    "def": "a takeover that the target company does not want",
+    "level": "medium"
+  },
+  {
+    "id": 296,
+    "en": "To dispose of",
+    "ru": "Избавляться",
+    "def": "to get rid of something, often by selling it",
+    "level": "medium"
+  },
+  {
+    "id": 297,
+    "en": "Non-core assets",
+    "ru": "Непрофильные активы",
+    "def": "parts of a business that are not central to its main work",
+    "level": "medium"
+  },
+  {
+    "id": 298,
+    "en": "Core activity",
+    "ru": "Основные виды деятельности",
+    "def": "the main business that a company focuses on",
+    "level": "easy"
+  },
+  {
+    "id": 299,
+    "en": "Divesment",
+    "ru": "реализация актива путём продажи",
+    "def": "selling off part of a business",
+    "level": "medium"
+  },
+  {
+    "id": 300,
+    "en": "High-street bank",
+    "ru": "многофилиальный банк  крупный банк",
+    "def": "a large ordinary bank with many branches in town centres",
+    "level": "medium"
+  },
+  {
+    "id": 301,
+    "en": "Interest rate",
+    "ru": "Процентная ставка",
+    "def": "the percentage charged for borrowing or paid for saving money",
+    "level": "easy"
+  },
+  {
+    "id": 302,
+    "en": "Joint account",
+    "ru": "Совместные счет",
+    "def": "a bank account shared by two or more people",
+    "level": "easy"
+  },
+  {
+    "id": 303,
+    "en": "Current account",
+    "ru": "Текущий счет",
+    "def": "an everyday bank account for paying and receiving money",
+    "level": "medium"
+  },
+  {
+    "id": 304,
+    "en": "Mortgage (loan)",
+    "ru": "Ипотека, ипотечный кредит",
+    "def": "a loan to buy a home, paid back over many years",
+    "level": "medium"
+  },
+  {
+    "id": 305,
+    "en": "Debit card",
+    "ru": "Дебетовая карта",
+    "def": "a card that takes money straight from your bank account when you pay",
+    "level": "easy"
+  },
+  {
+    "id": 306,
+    "en": "Banking charges",
+    "ru": "Плата за услуги банка",
+    "def": "fees that a bank charges for its services",
+    "level": "medium"
+  },
+  {
+    "id": 307,
+    "en": "Telephone banking",
+    "ru": "банковские услуги по телефону / предоставление банковских услуг по телефону / телефонный банкинг",
+    "def": "managing your bank account by phone",
+    "level": "medium"
+  },
+  {
+    "id": 308,
+    "en": "Internet banking",
+    "ru": "банковское обслуживание через Интернет",
+    "def": "managing your bank account over the internet",
+    "level": "medium"
+  },
+  {
+    "id": 309,
+    "en": "To manage an account",
+    "ru": "Вести счет",
+    "def": "to look after and control a bank account",
+    "level": "hard"
+  },
+  {
+    "id": 310,
+    "en": "Account balance",
+    "ru": "Состояние счета",
+    "def": "the amount of money currently in an account",
+    "level": "medium"
+  },
+  {
+    "id": 311,
+    "en": "Building society",
+    "ru": "жилищно-строительное общество; жилищно-строительный кооператив; жилищный накопительный кооператив",
+    "def": "an organization that offers savings accounts and home loans",
+    "level": "medium"
+  },
+  {
+    "id": 312,
+    "en": "Windfall profit",
+    "ru": "Неожиданная прибыль, неожиданно полученная прибыль",
+    "def": "a large, unexpected profit",
+    "level": "medium"
+  },
+  {
+    "id": 313,
+    "en": "Investment company",
+    "ru": "Инвестиционная компания",
+    "def": "a company that invests its customers' money to make a profit",
+    "level": "medium"
+  },
+  {
+    "id": 314,
+    "en": "Private pension",
+    "ru": "пенсии, предоставляемые корпорациями; частное пенсионное обеспечение / персональная пенсия",
+    "def": "a pension you arrange yourself or through your employer, not the state",
+    "level": "medium"
+  },
+  {
+    "id": 315,
+    "en": "Pension scheme",
+    "ru": "Схема пенсионного обеспечения",
+    "def": "a plan for saving money to give you an income when you retire",
+    "level": "easy"
+  },
+  {
+    "id": 316,
+    "en": "State pension",
+    "ru": "Государственная пенсия",
+    "def": "a pension paid by the government",
+    "level": "easy"
+  },
+  {
+    "id": 317,
+    "en": "Core assets",
+    "ru": "профильные активы",
+    "def": "the main parts of a business that are most important to it",
+    "level": "easy"
+  },
+  {
+    "id": 318,
+    "en": "Floating exchange rate",
+    "ru": "плавающий валютный курс",
+    "def": "an exchange rate that is allowed to change freely with the market",
+    "level": "medium"
+  },
+  {
+    "id": 319,
+    "en": "Fixed exchange rate",
+    "ru": "фиксированный валютный курс",
+    "def": "an exchange rate that is kept at a set level",
+    "level": "medium"
+  },
+  {
+    "id": 320,
+    "en": "To fuel spending",
+    "ru": "увеличивать/стимулировать траты",
+    "def": "to encourage people to spend more money",
+    "level": "medium"
+  },
+  {
+    "id": 321,
+    "en": "Checking account",
+    "ru": "текущий банковский счёт, расчётный счёт",
+    "def": "an everyday US bank account for paying and receiving money",
+    "level": "medium"
+  },
+  {
+    "id": 322,
+    "en": "Savings account",
+    "ru": "сберегательный счёт (или накопительный счёт)",
+    "def": "a bank account that keeps money safe and earns interest",
+    "level": "medium"
+  },
+  {
+    "id": 323,
+    "en": "To process financial transactions",
+    "ru": "осуществлять обработку финансовых операций",
+    "def": "to handle payments and transfers of money",
+    "level": "hard"
+  },
+  {
+    "id": 324,
+    "en": "To play a pivotal role in the global financial system",
+    "ru": "играть ключевую роль в мировой финансовой системе",
+    "def": "to be extremely important in the world's money system",
+    "level": "hard"
+  },
+  {
+    "id": 325,
+    "en": "To facilitate domestic and international payments",
+    "ru": "обеспечивать проведение внутренних и международных платежей",
+    "def": "to make payments inside a country and between countries possible",
+    "level": "hard"
+  },
+  {
+    "id": 326,
+    "en": "To facilitate the smooth flow of cash",
+    "ru": "обеспечивать бесперебойное движение денежных средств",
+    "def": "to keep money moving smoothly through the system",
+    "level": "hard"
+  },
+  {
+    "id": 327,
+    "en": "Retail banks",
+    "ru": "розничные банки, банки розничного сектора; банки, обслуживающие частных клиентов.",
+    "def": "banks that serve ordinary, private customers",
+    "level": "easy"
+  },
+  {
+    "id": 328,
+    "en": "Local bank branches",
+    "ru": "местные отделения банков, региональные отделения",
+    "def": "the local offices of a bank",
+    "level": "medium"
+  },
+  {
+    "id": 329,
+    "en": "Tailored financial solutions",
+    "ru": "индивидуальные финансовые решения, персонализированные финансовые продукты",
+    "def": "financial products designed to fit a particular customer's needs",
+    "level": "hard"
+  },
+  {
+    "id": 330,
+    "en": "Sophisticated financial services",
+    "ru": "комплексные финансовые услуги",
+    "def": "advanced, complex financial services",
+    "level": "hard"
+  },
+  {
+    "id": 331,
+    "en": "To execute stock trades",
+    "ru": "совершать биржевые сделки с акциями, выполнять торговые операции с акциями",
+    "def": "to carry out the buying and selling of shares",
+    "level": "hard"
+  },
+  {
+    "id": 332,
+    "en": "To oversee securities",
+    "ru": "контролировать / надзирать за ценными бумагами,  осуществлять надзор за обращением ценных бумаг",
+    "def": "to watch over securities to make sure the rules are followed",
+    "level": "medium"
+  },
+  {
+    "id": 333,
+    "en": "Intricate deals",
+    "ru": "сложные сделки",
+    "def": "complicated business deals",
+    "level": "medium"
+  },
+  {
+    "id": 334,
+    "en": "Cooperative banks",
+    "ru": "кооперативные банки",
+    "def": "banks that are owned and run by their members",
+    "level": "medium"
+  },
+  {
+    "id": 335,
+    "en": "To cater to",
+    "ru": "обслуживать / удовлетворять потребности / работать с (в контексте целевой аудитории), обслуживать определённую группу клиентов",
+    "def": "to provide what a particular group of people needs",
+    "level": "medium"
+  },
+  {
+    "id": 336,
+    "en": "To encompass",
+    "ru": "включать в себя / охватывать / объединять",
+    "def": "to include or contain different things",
+    "level": "easy"
+  },
+  {
+    "id": 337,
+    "en": "Wholesale banks",
+    "ru": "оптовые банки (банки, работающие с корпорациями и институциональными клиентами, а не с физическими лицами)",
+    "def": "banks that serve big companies and institutions, not private people",
+    "level": "medium"
+  },
+  {
+    "id": 338,
+    "en": "Universal banks",
+    "ru": "универсальные банки",
+    "def": "banks that offer every kind of financial service",
+    "level": "medium"
+  },
+  {
+    "id": 339,
+    "en": "To provide end-to-end financial solutions",
+    "ru": "предоставлять комплексные решения «под ключ»",
+    "def": "to provide complete financial solutions from start to finish",
+    "level": "hard"
+  },
+  {
+    "id": 340,
+    "en": "Rural banks",
+    "ru": "сельские банки; банки, обслуживающие сельскую местность",
+    "def": "banks that serve people in the countryside",
+    "level": "easy"
+  },
+  {
+    "id": 341,
+    "en": "Eligibility criteria",
+    "ru": "критерии соответствия (или критерии допуска / требования к заёмщику / условия участия)",
+    "def": "the conditions you must meet to qualify for something",
+    "level": "medium"
+  },
+  {
+    "id": 342,
+    "en": "Commercial banks",
+    "ru": "коммерческие банки",
+    "def": "banks that serve businesses and the general public",
+    "level": "medium"
+  },
+  {
+    "id": 343,
+    "en": "Emergency funds",
+    "ru": "резервный фонд (или финансовая подушка безопасности / неприкосновенный запас)",
+    "def": "money saved to use in an unexpected situation",
+    "level": "medium"
+  },
+  {
+    "id": 344,
+    "en": "A down payment on a home",
+    "ru": "первоначальный взнос за жильё (или аванс при покупке дома)",
+    "def": "the first part of a home's price that you pay at the start",
+    "level": "hard"
+  },
+  {
+    "id": 345,
+    "en": "Withdrawal penalty",
+    "ru": "штраф за досрочное снятие (или пеня за изъятие средств)",
+    "def": "a fee charged for taking your money out early",
+    "level": "medium"
+  },
+  {
+    "id": 346,
+    "en": "To pull one’s funds out",
+    "ru": "изъять свои средства (или вывести деньги)",
+    "def": "to take your money out of an investment or account",
+    "level": "hard"
+  },
+  {
+    "id": 347,
+    "en": "To offset risk",
+    "ru": "компенсировать риск (или хеджировать риск / нейтрализовать риск)",
+    "def": "to balance or reduce a risk with another action",
+    "level": "medium"
+  },
+  {
+    "id": 348,
+    "en": "To speculate on an asset’s price",
+    "ru": "спекулировать на цене актива",
+    "def": "to bet on whether an asset's price will go up or down",
+    "level": "hard"
+  },
+  {
+    "id": 349,
+    "en": "To provide insurance against various risks",
+    "ru": "обеспечивать защиту от различных рисков, предоставлять страховку от разнообразных рисков",
+    "def": "to give protection, through insurance, against different risks",
+    "level": "hard"
+  },
+  {
+    "id": 350,
+    "en": "To mitigate financial losses",
+    "ru": "смягчать финансовые потери (или снижать / уменьшать финансовые убытки)",
+    "def": "to reduce the amount of money lost in a difficult situation",
+    "level": "hard"
+  },
+  {
+    "id": 351,
+    "en": "To face stringent regulatory oversight",
+    "ru": "подвергаться жёсткому регулирующему надзору,  сталкиваться со строгим контролем со стороны регуляторов",
+    "def": "to be under strict control and rules from regulators",
+    "level": "hard"
+  },
+  {
+    "id": 352,
+    "en": "To implement monetary policy",
+    "ru": "осуществлять денежно-кредитную политику, реализовывать монетарную политику",
+    "def": "to carry out the policy that controls the money supply and interest rates",
+    "level": "hard"
+  },
+  {
+    "id": 353,
+    "en": "To supervise the financial system",
+    "ru": "осуществлять надзор за финансовой системой",
+    "def": "to watch over and control the financial system",
+    "level": "hard"
+  },
+  {
+    "id": 354,
+    "en": "The lender of last resort",
+    "ru": "кредитор последней инстанции",
+    "def": "the central bank that lends money to banks in an emergency when no one else will",
+    "level": "hard"
+  }
+]
+;
+</script>
+<script>
+'use strict';
+/* ============================================================
+   Financial English Trainer — app.js
+   Vanilla JS, no build step. Works on file:// and GitHub Pages.
+   Sections: Constants · Utils · Storage · Audio · SRS · Pool ·
+             Quiz helpers · View shell · Home · Session runner ·
+             Question builders · Modes · List · Settings · Results · Init
+   ============================================================ */
+
+/* ---------------- Constants ---------------- */
+const STORAGE_KEY = 'fet_v1';
+const DAY = 86400000;
+const LEITNER = { 1: 0, 2: 1, 3: 2, 4: 4, 5: 7, 6: 15, 7: 30 }; // days to next review
+const LEN = { mc: 15, type: 15, listen: 15, def: 12, flash: 30, match: 20 };
+
+const MODES = [
+  { emoji: '🃏', name: 'Карточки',          desc: 'Смотри и переворачивай',   go: startFlashcards },
+  { emoji: '✅', name: 'Выбор перевода',     desc: '4 варианта, EN ↔ RU',      go: () => startMC('mixed') },
+  { emoji: '⌨️', name: 'Впиши слово',        desc: 'Печатай по-английски',     go: startTyping },
+  { emoji: '🔊', name: 'Аудирование',        desc: 'Слушай и выбирай',         go: startListening },
+  { emoji: '🧩', name: 'Сопоставление',      desc: 'Соедини пары на скорость', go: startMatching },
+  { emoji: '📖', name: 'По определению',     desc: 'Угадай по описанию',       go: startDefinition },
+  { emoji: '🧠', name: 'Умное повторение',   desc: 'Только то, что пора',      go: startSRS },
+  { emoji: '📝', name: 'Экзамен',            desc: 'Смешанный тест на время',  go: startExam },
+];
+
+/* ---------------- Utils ---------------- */
+const app = document.getElementById('app');
+
+function el(tag, props, children) {
+  const n = document.createElement(tag);
+  if (props) for (const k in props) {
+    const v = props[k];
+    if (v == null) continue;
+    if (k === 'class') n.className = v;
+    else if (k === 'html') n.innerHTML = v;
+    else if (k === 'style' && typeof v === 'object') Object.assign(n.style, v);
+    else if (k.slice(0, 2) === 'on' && typeof v === 'function') n.addEventListener(k.slice(2).toLowerCase(), v);
+    else n.setAttribute(k, v);
+  }
+  if (children != null) (Array.isArray(children) ? children : [children]).forEach(c => {
+    if (c == null || c === false) return;
+    n.appendChild(typeof c === 'object' ? c : document.createTextNode(String(c)));
+  });
+  return n;
+}
+function clean(s) { return (s || '').replace(/​/g, '').replace(/\s+/g, ' ').trim(); }
+function shuffle(a) { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+function pick(a) { return a[Math.floor(Math.random() * a.length)]; }
+function truncate(s, n) { return s.length > n ? s.slice(0, n - 1) + '…' : s; }
+function shortRu(ru) { let s = (ru || '').split('/')[0].trim(); return s.replace(/[;,]\s*$/, '').trim() || ru; }
+function levelShort(l) { return l === 'easy' ? '🟢' : l === 'medium' ? '🟡' : '🔴'; }
+function fmtTime(s) { const m = Math.floor(s / 60), x = s % 60; return m ? `${m} мин ${x} с` : `${x} с`; }
+function dateStr(d) { return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }
+function todayStr() { return dateStr(new Date()); }
+function yStr() { const d = new Date(); d.setDate(d.getDate() - 1); return dateStr(d); }
+function lev(a, b) {
+  const m = a.length, n = b.length; if (!m) return n; if (!n) return m;
+  let prev = Array.from({ length: n + 1 }, (_, i) => i), cur = new Array(n + 1);
+  for (let i = 1; i <= m; i++) {
+    cur[0] = i;
+    for (let j = 1; j <= n; j++) cur[j] = Math.min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+    [prev, cur] = [cur, prev];
+  }
+  return prev[n];
+}
+
+// Clean word data once + build id index
+const BY_ID = {};
+WORDS.forEach(w => { w.en = clean(w.en); w.ru = clean(w.ru); w.def = clean(w.def); BY_ID[w.id] = w; });
+function byId(id) { return BY_ID[id]; }
+const TOTAL = WORDS.length;
+
+/* ---------------- Storage / State ---------------- */
+let DB;
+let scope = { level: 'all', status: 'all' };
+
+function defaultDB() {
+  return {
+    v: 1,
+    progress: {},
+    stats: { streak: 0, lastStudyDate: '', dailyGoal: 20, todayDate: '', todayCount: 0, xp: 0, answered: 0, correct: 0 },
+    settings: { theme: 'dark', audio: true, rate: 0.9 },
+  };
+}
+function load() {
+  try { DB = JSON.parse(localStorage.getItem(STORAGE_KEY)); } catch (e) { DB = null; }
+  if (!DB || DB.v !== 1) DB = defaultDB();
+  const d = defaultDB();
+  DB.stats = Object.assign(d.stats, DB.stats || {});
+  DB.settings = Object.assign(d.settings, DB.settings || {});
+  DB.progress = DB.progress || {};
+  rolloverDay();
+}
+function save() { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(DB)); } catch (e) {} }
+function prog(id) {
+  if (!DB.progress[id]) DB.progress[id] = { status: 'unknown', box: 0, due: 0, seen: 0, correct: 0, wrong: 0, lvl: null };
+  return DB.progress[id];
+}
+function effLevel(w) { return prog(w.id).lvl || w.level; }
+function rolloverDay() { const t = todayStr(); if (DB.stats.todayDate !== t) { DB.stats.todayDate = t; DB.stats.todayCount = 0; } }
+function markStudiedToday() {
+  const t = todayStr();
+  if (DB.stats.lastStudyDate === t) return;
+  DB.stats.streak = (DB.stats.lastStudyDate === yStr()) ? DB.stats.streak + 1 : 1;
+  DB.stats.lastStudyDate = t;
+}
+
+/* ---------------- Audio (TTS) ---------------- */
+const TTS = {
+  voice: null,
+  init() {
+    if (!('speechSynthesis' in window)) return;
+    const pickVoice = () => {
+      const vs = speechSynthesis.getVoices();
+      this.voice = vs.find(v => /en[-_]US/i.test(v.lang)) || vs.find(v => /en[-_]GB/i.test(v.lang)) || vs.find(v => /^en/i.test(v.lang)) || null;
+    };
+    pickVoice();
+    speechSynthesis.onvoiceschanged = pickVoice;
+  },
+  speak(text) {
+    if (!DB.settings.audio || !('speechSynthesis' in window)) return;
+    try {
+      speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance((text || '').split('/')[0].replace(/\(.*?\)/g, '').trim());
+      u.lang = 'en-US'; u.rate = DB.settings.rate || 0.9;
+      if (this.voice) u.voice = this.voice;
+      speechSynthesis.speak(u);
+    } catch (e) {}
+  },
+};
+
+/* ---------------- SRS / recording ---------------- */
+function isDue(w, now) { const p = prog(w.id); return p.box >= 1 && p.due <= now; }
+function dueWords() { const now = Date.now(); return WORDS.filter(w => isDue(w, now)); }
+function dueCount() { return dueWords().length; }
+function newWords() { return WORDS.filter(w => prog(w.id).box === 0); }
+
+function recordAnswer(id, correct) {
+  const p = prog(id);
+  p.seen++;
+  if (correct) { p.correct++; p.box = Math.min(7, Math.max(1, p.box) + 1); }
+  else { p.wrong++; p.box = 1; }
+  p.due = Date.now() + (LEITNER[p.box] || 0) * DAY;
+  if (correct) {
+    if (p.box >= 5) p.status = 'learned';
+    else if (p.box >= 2 && p.status === 'unknown') p.status = 'known';
+  } else if (p.status === 'learned' && p.box < 5) {
+    p.status = 'known';
+  }
+  DB.stats.answered++; if (correct) DB.stats.correct++;
+  const before = DB.stats.todayCount;
+  DB.stats.todayCount++; DB.stats.xp += correct ? 10 : 2;
+  markStudiedToday();
+  save();
+  if (before < DB.stats.dailyGoal && DB.stats.todayCount === DB.stats.dailyGoal) toast('🎯 Дневная цель выполнена!');
+}
+function setStatus(id, status) {
+  const p = prog(id);
+  p.status = status;
+  if (status === 'learned') { p.box = Math.max(p.box, 5); p.due = Date.now() + LEITNER[Math.min(7, p.box)] * DAY; }
+  if (status === 'known' && p.box < 2) p.box = 2;
+  save();
+}
+function cycleLevel(w) {
+  const order = ['easy', 'medium', 'hard'];
+  const next = order[(order.indexOf(effLevel(w)) + 1) % 3];
+  prog(w.id).lvl = (next === w.level) ? null : next;
+  save();
+}
+
+/* ---------------- Pool ---------------- */
+function inScope(w) {
+  if (scope.level !== 'all' && effLevel(w) !== scope.level) return false;
+  const st = prog(w.id).status;
+  if (scope.status === 'notlearned' && st === 'learned') return false;
+  if (scope.status === 'unknown' && st !== 'unknown') return false;
+  if (scope.status === 'known' && st !== 'known') return false;
+  return true;
+}
+function pool(pred) { return WORDS.filter(w => inScope(w) && (!pred || pred(w))); }
+
+/* ---------------- Quiz helpers ---------------- */
+function distractors(word, n, field) {
+  const val = w => field === 'ru' ? shortRu(w.ru) : w.en;
+  const same = shuffle(WORDS.filter(w => w.id !== word.id && effLevel(w) === effLevel(word)));
+  const rest = shuffle(WORDS.filter(w => w.id !== word.id && effLevel(w) !== effLevel(word)));
+  const out = [], seen = new Set([val(word).toLowerCase()]);
+  for (const w of same.concat(rest)) {
+    const k = val(w).toLowerCase();
+    if (k && !seen.has(k)) { seen.add(k); out.push(w); }
+    if (out.length >= n) break;
+  }
+  return out;
+}
+function normalize(s) {
+  return (s || '').toLowerCase().replace(/​/g, '').replace(/\(.*?\)/g, ' ')
+    .replace(/[.,;:!?"'`’\-]/g, ' ').replace(/^\s*to\s+/, ' ').replace(/\s+/g, ' ').trim();
+}
+function variantsEn(w) {
+  const set = new Set();
+  w.en.split(/[/,;]/).forEach(p => { const x = normalize(p); if (x) set.add(x); });
+  const full = normalize(w.en); if (full) set.add(full);
+  return [...set];
+}
+function checkTyped(input, w) {
+  const inp = normalize(input);
+  if (!inp) return 'wrong';
+  const vars = variantsEn(w);
+  if (vars.includes(inp)) return 'correct';
+  let best = 99;
+  for (const v of vars) best = Math.min(best, lev(inp, v));
+  return best <= (inp.length <= 4 ? 1 : inp.length <= 9 ? 2 : 3) ? 'close' : 'wrong';
+}
+
+/* ---------------- View shell ---------------- */
+function applyTheme() {
+  document.documentElement.setAttribute('data-theme', DB.settings.theme);
+  const m = document.querySelector('meta[name=theme-color]');
+  if (m) m.setAttribute('content', DB.settings.theme === 'dark' ? '#0f1226' : '#f3f5ff');
+}
+function toggleTheme(e) {
+  DB.settings.theme = DB.settings.theme === 'dark' ? 'light' : 'dark';
+  save(); applyTheme();
+  if (e && e.currentTarget) e.currentTarget.textContent = DB.settings.theme === 'dark' ? '☀️' : '🌙';
+}
+function buildHeader(title, sub, back) {
+  const bar = el('div', { class: 'appbar' });
+  if (back) bar.appendChild(el('button', { class: 'iconbtn', title: 'На главную', onClick: () => Home() }, '←'));
+  bar.appendChild(el('div', { class: 'title' }, [title, el('small', null, sub)]));
+  bar.appendChild(el('div', { class: 'spacer' }));
+  bar.appendChild(el('button', {
+    class: 'iconbtn' + (DB.settings.audio ? ' active' : ''), title: 'Звук',
+    onClick: e => { DB.settings.audio = !DB.settings.audio; save(); e.currentTarget.classList.toggle('active'); }
+  }, '🔊'));
+  bar.appendChild(el('button', { class: 'iconbtn', title: 'Тема', onClick: toggleTheme }, DB.settings.theme === 'dark' ? '☀️' : '🌙'));
+  bar.appendChild(el('button', { class: 'iconbtn', title: 'Настройки', onClick: () => SettingsView() }, '⚙️'));
+  return bar;
+}
+function mount(view, opts) {
+  opts = opts || {};
+  app.innerHTML = '';
+  app.appendChild(buildHeader(opts.title || 'Financial English', opts.sub != null ? opts.sub : 'тренажёр', opts.back !== false));
+  app.appendChild(view);
+  window.scrollTo(0, 0);
+}
+let toastEl;
+function toast(msg) {
+  if (!toastEl) { toastEl = el('div', { id: 'toast' }); document.body.appendChild(toastEl); }
+  toastEl.textContent = msg; toastEl.classList.add('show');
+  clearTimeout(toast._t); toast._t = setTimeout(() => toastEl.classList.remove('show'), 1700);
+}
+function speakBtn(w) { return el('button', { class: 'btn ghost', style: { marginTop: '8px' }, onClick: () => TTS.speak(w.en) }, '🔊 Озвучить'); }
+function fullRuToggle(w) {
+  const full = clean(w.ru), short = shortRu(w.ru);
+  if (full === short) return null;
+  const more = el('div', { class: 'hint', style: { display: 'none', marginTop: '8px' } }, full);
+  const link = el('button', { class: 'pill', style: { marginTop: '8px' }, onClick: () => { more.style.display = more.style.display === 'none' ? 'block' : 'none'; } }, 'показать все варианты');
+  return el('div', null, [link, more]);
+}
+function addNext(card, fn) {
+  const n = el('button', { class: 'btn primary block', style: { marginTop: '14px' }, onClick: fn }, 'Дальше →');
+  card.appendChild(n);
+  setTimeout(() => n.focus(), 30);
+}
+function sessionFrame(idx, total, correct, title) {
+  const host = el('div', null);
+  mount(el('div', null, [
+    el('div', { class: 'row' }, [
+      el('span', { class: 'qcount' }, `${Math.min(idx + 1, total)} / ${total}`),
+      el('span', { class: 'grow' }),
+      el('span', { class: 'qcount' }, `✓ ${correct}`),
+    ]),
+    el('div', { class: 'progress' }, el('i', { style: { width: (idx / total * 100) + '%' } })),
+    host,
+  ]), { title });
+  return host;
+}
+
+/* ---------------- Home / Dashboard ---------------- */
+function ring(pct) {
+  const r = 34, c = 2 * Math.PI * r, off = c * (1 - pct / 100);
+  return el('div', {
+    class: 'ring', html:
+      `<svg width="84" height="84" viewBox="0 0 84 84">
+        <circle cx="42" cy="42" r="${r}" fill="none" stroke="var(--card2)" stroke-width="9"/>
+        <circle cx="42" cy="42" r="${r}" fill="none" stroke="url(#g)" stroke-width="9" stroke-linecap="round"
+          stroke-dasharray="${c.toFixed(1)}" stroke-dashoffset="${off.toFixed(1)}" transform="rotate(-90 42 42)"/>
+        <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="var(--accent)"/><stop offset="1" stop-color="var(--accent2)"/></linearGradient></defs>
+        <text x="42" y="48" text-anchor="middle" font-size="17" font-weight="800" fill="var(--txt)">${pct}%</text>
+      </svg>`
+  });
+}
+function kpi(n, l) { return el('div', { class: 'kpi' }, [el('div', { class: 'n' }, String(n)), el('div', { class: 'l' }, l)]); }
+function scopeChips() {
+  const box = el('div', null);
+  const lvl = el('div', { class: 'chips' });
+  [['all', 'Все уровни'], ['easy', '🟢 Лёгкие'], ['medium', '🟡 Средние'], ['hard', '🔴 Сложные']].forEach(([v, l]) =>
+    lvl.appendChild(el('button', { class: 'chip' + (scope.level === v ? ' on' : ''), onClick: () => { scope.level = v; Home(); } }, l)));
+  const st = el('div', { class: 'chips', style: { marginTop: '8px' } });
+  [['all', 'Все'], ['notlearned', 'Не выученные'], ['unknown', 'Не знаю'], ['known', 'Знаю']].forEach(([v, l]) =>
+    st.appendChild(el('button', { class: 'chip' + (scope.status === v ? ' on' : ''), onClick: () => { scope.status = v; Home(); } }, l)));
+  box.appendChild(lvl); box.appendChild(st);
+  return box;
+}
+function Home() {
+  rolloverDay();
+  const learned = WORDS.filter(w => prog(w.id).status === 'learned').length;
+  const known = WORDS.filter(w => prog(w.id).status === 'known').length;
+  const unknown = TOTAL - learned - known;
+  const due = dueCount();
+  const pct = Math.round(learned / TOTAL * 100);
+
+  const wrap = el('div', null);
+  const hero = el('div', { class: 'card' });
+  hero.appendChild(el('div', { class: 'hero' }, [
+    ring(pct),
+    el('div', null, [
+      el('div', { class: 'stat' }, [document.createTextNode('Выучено '), el('b', null, `${learned} / ${TOTAL}`)]),
+      el('div', { class: 'stat', style: { marginTop: '4px' } }, [document.createTextNode('🔥 Стрик: '), el('b', null, `${DB.stats.streak} дн.`)]),
+      el('div', { class: 'stat', style: { marginTop: '4px' } }, [document.createTextNode('Сегодня: '), el('b', null, `${DB.stats.todayCount} / ${DB.stats.dailyGoal}`)]),
+    ]),
+  ]));
+  hero.appendChild(el('div', { class: 'kpis' }, [kpi(learned, 'выучено'), kpi(known, 'знаю'), kpi(unknown, 'не знаю')]));
+  if (due > 0) hero.appendChild(el('div', { class: 'due-banner' }, [
+    el('div', { class: 'big' }, '🧠 ' + due),
+    el('div', { class: 'grow' }, [el('div', null, 'Слов пора повторить'), el('div', { class: 'muted', style: { fontSize: '12px' } }, 'Интервальное повторение')]),
+    el('button', { class: 'btn primary', onClick: startSRS }, 'Повторить'),
+  ]));
+  wrap.appendChild(hero);
+
+  const sc = el('div', { class: 'card', style: { marginTop: '12px' } });
+  sc.appendChild(el('h3', null, 'Что учим'));
+  sc.appendChild(scopeChips());
+  sc.appendChild(el('div', { class: 'muted', style: { fontSize: '13px', marginTop: '8px' } }, `В выборке: ${pool().length} сл.`));
+  wrap.appendChild(sc);
+
+  const grid = el('div', { class: 'modes' });
+  MODES.forEach(m => grid.appendChild(el('div', { class: 'mode', onClick: m.go }, [
+    el('div', { class: 'emoji' }, m.emoji), el('div', { class: 'name' }, m.name), el('div', { class: 'desc' }, m.desc),
+  ])));
+  wrap.appendChild(el('div', { style: { marginTop: '12px' } }, [el('h3', { style: { margin: '4px 4px 8px' } }, 'Режимы'), grid]));
+
+  wrap.appendChild(el('button', { class: 'btn block', style: { marginTop: '12px' }, onClick: () => ListView() }, '📋 Список всех слов'));
+
+  mount(wrap, { back: false, title: 'Financial English', sub: `${TOTAL} финансовых терминов` });
+}
+
+/* ---------------- Session runner (single-answer modes) ---------------- */
+function loopSession(items, title, retry, qbuilder, opts) {
+  opts = opts || {};
+  items = items.slice();
+  if (!items.length) { toast('В выборке нет подходящих слов'); return Home(); }
+  let idx = 0, correct = 0; const missed = []; const start = Date.now(); const requeued = {};
+  function step() {
+    if (idx >= items.length) {
+      const note = opts.timed ? `Время: ${fmtTime(Math.round((Date.now() - start) / 1000))}` : opts.note;
+      return Results({ correct, total: items.length, missedIds: missed, title, retry, customNote: note });
+    }
+    const w = items[idx];
+    const host = sessionFrame(idx, items.length, correct, title);
+    const card = el('div', { class: 'card qcard' });
+    host.appendChild(card);
+    qbuilder(w, card, ok => {
+      recordAnswer(w.id, ok);
+      if (ok) { correct++; const mi = missed.indexOf(w.id); if (mi >= 0) missed.splice(mi, 1); }
+      else {
+        if (!missed.includes(w.id)) missed.push(w.id);
+        if (opts.requeueWrong && (requeued[w.id] || 0) < 2) { const n = requeued[w.id] || 0; requeued[w.id] = n + 1; const gap = (n === 0 ? 9 : 17) + Math.floor(Math.random() * 4); items.splice(Math.min(items.length, idx + gap), 0, w); }
+      }
+      idx++; step();
+    });
+  }
+  step();
+}
+
+/* ---------------- Question builders ---------------- */
+function qMC(w, card, dir, done) {
+  if (dir === 'mixed') dir = Math.random() < 0.5 ? 'en2ru' : 'ru2en';
+  const field = dir === 'en2ru' ? 'ru' : 'en';
+  card.appendChild(el('div', { class: 'qprompt-label' }, dir === 'en2ru' ? 'Выбери перевод' : 'Выбери английское слово'));
+  card.appendChild(el('div', { class: 'qprompt' }, dir === 'en2ru' ? w.en : shortRu(w.ru)));
+  { const x = dir === 'en2ru' ? speakBtn(w) : fullRuToggle(w); if (x) card.appendChild(x); }
+  const box = el('div', { class: 'options' });
+  const opts = shuffle([w, ...distractors(w, 3, field)]);
+  let answered = false;
+  opts.forEach(o => {
+    const label = field === 'ru' ? truncate(shortRu(o.ru), 72) : o.en;
+    const b = el('button', { class: 'opt' }, label);
+    b.onclick = () => {
+      if (answered) return; answered = true;
+      const ok = o.id === w.id;
+      b.classList.add(ok ? 'correct' : 'wrong');
+      if (!ok) opts.forEach((oo, i) => { if (oo.id === w.id) box.children[i].classList.add('correct'); });
+      [...box.children].forEach(c => c.disabled = true);
+      TTS.speak(w.en);
+      addNext(card, () => done(ok));
+    };
+    box.appendChild(b);
+  });
+  card.appendChild(box);
+}
+function qTyping(w, card, done) {
+  card.appendChild(el('div', { class: 'qprompt-label' }, 'Переведи на английский'));
+  { const full = clean(w.ru); card.appendChild(el('div', { class: 'qprompt', style: full.length > 44 ? { fontSize: '18px', lineHeight: '1.35' } : null }, full)); }
+  const input = el('input', { class: 'tinput', type: 'text', autocomplete: 'off', autocapitalize: 'none', autocorrect: 'off', spellcheck: 'false', placeholder: 'type in English…' });
+  const fb = el('div', { class: 'feedback' });
+  card.appendChild(el('div', { style: { marginTop: '14px' } }, input));
+  card.appendChild(fb);
+  const checkBtn = el('button', { class: 'btn primary grow' }, 'Проверить');
+  const skipBtn = el('button', { class: 'btn ghost' }, 'Не знаю');
+  card.appendChild(el('div', { class: 'row', style: { marginTop: '12px' } }, [checkBtn, skipBtn]));
+  let answered = false;
+  setTimeout(() => input.focus(), 60);
+  function finish(ok, typo) {
+    answered = true;
+    fb.className = 'feedback ' + (ok ? (typo ? 'close' : 'ok') : 'no');
+    fb.textContent = ok ? (typo ? 'Почти! Засчитано ✓ — была опечатка, верно так:' : 'Верно! 🎉') : 'Правильный ответ:';
+    card.appendChild(el('div', { class: 'answer-reveal' }, [el('b', null, w.en), document.createTextNode('  —  ' + shortRu(w.ru))]));
+    input.disabled = true; skipBtn.style.display = 'none'; TTS.speak(w.en);
+    checkBtn.textContent = 'Дальше →'; checkBtn.onclick = () => done(ok);
+    setTimeout(() => checkBtn.focus(), 30);
+  }
+  checkBtn.onclick = () => {
+    if (answered) return;
+    const r = checkTyped(input.value, w);
+    if (r === 'correct') finish(true);
+    else if (r === 'close') finish(true, true);
+    else { fb.className = 'feedback no'; fb.textContent = 'Не совсем. Ещё попытка или «Не знаю».'; }
+  };
+  skipBtn.onclick = () => { if (!answered) finish(false); };
+  input.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); checkBtn.onclick(); } });
+}
+function qChoiceEn(w, card, done, opts) {
+  // shared layout for listening & definition: prompt is supplied by caller, options are EN
+  const box = el('div', { class: 'options' });
+  const choices = shuffle([w, ...distractors(w, 3, 'en')]);
+  let answered = false;
+  choices.forEach(o => {
+    const b = el('button', { class: 'opt' }, o.en);
+    b.onclick = () => {
+      if (answered) return; answered = true;
+      const ok = o.id === w.id;
+      b.classList.add(ok ? 'correct' : 'wrong');
+      if (!ok) choices.forEach((oo, i) => { if (oo.id === w.id) box.children[i].classList.add('correct'); });
+      [...box.children].forEach(c => c.disabled = true);
+      card.appendChild(el('div', { class: 'answer-reveal' }, [el('b', null, w.en), document.createTextNode('  —  ' + shortRu(w.ru))]));
+      TTS.speak(w.en);
+      addNext(card, () => done(ok));
+    };
+    box.appendChild(b);
+  });
+  card.appendChild(box);
+}
+function qListening(w, card, done) {
+  card.appendChild(el('div', { class: 'qprompt-label' }, 'Что ты услышал?'));
+  card.appendChild(el('button', { class: 'btn lg primary', style: { margin: '12px auto', display: 'flex' }, onClick: () => TTS.speak(w.en) }, '🔊 Послушать ещё раз'));
+  setTimeout(() => TTS.speak(w.en), 300);
+  qChoiceEn(w, card, done);
+}
+function qDefinition(w, card, done) {
+  card.appendChild(el('div', { class: 'qprompt-label' }, 'Угадай термин по определению'));
+  card.appendChild(el('div', { style: { margin: '12px 0', fontSize: '15px', lineHeight: '1.5' } }, clean(w.def)));
+  qChoiceEn(w, card, done);
+}
+
+/* ---------------- Modes ---------------- */
+function needWords(min) {
+  if (pool().length < min) { toast(`Нужно минимум ${min} слова в выборке`); return false; }
+  return true;
+}
+function startMC(dir) { if (needWords(4)) loopSession(shuffle(pool()), 'Выбор перевода', () => startMC(dir), (w, c, d) => qMC(w, c, dir, d)); }
+function startTyping() { if (pool().length) loopSession(shuffle(pool()), 'Впиши слово', startTyping, qTyping, { requeueWrong: true }); else toast('В выборке нет слов'); }
+function startListening() {
+  if (!('speechSynthesis' in window)) { toast('Этот браузер не умеет озвучивать — режим недоступен'); return; }
+  if (needWords(4)) loopSession(shuffle(pool()), 'Аудирование', startListening, qListening);
+}
+function startDefinition() {
+  const items = pool(w => w.def.length > 0);
+  if (items.length < 4) { toast('Маловато слов с определениями в этой выборке'); return; }
+  loopSession(shuffle(items), 'По определению', startDefinition, qDefinition);
+}
+
+function startFlashcards() {
+  const deck = shuffle(pool());
+  if (!deck.length) { toast('В выборке нет слов'); return Home(); }
+  const dir = 'en2ru';
+  let idx = 0, known = 0;
+  function step() {
+    if (idx >= deck.length) return Results({ correct: known, total: deck.length, missedIds: [], title: 'Карточки', retry: startFlashcards, customNote: `Отмечено «знаю»: ${known}` });
+    const w = deck[idx];
+    const host = sessionFrame(idx, deck.length, known, 'Карточки');
+    const flash = el('div', { class: 'flash' });
+    flash.appendChild(el('div', { class: 'face front' }, [
+      el('span', { class: 'tag' }, 'EN ' + levelShort(effLevel(w))),
+      el('div', { class: 'term' }, w.en),
+      el('div', { class: 'hint' }, 'нажми, чтобы перевернуть'),
+    ]));
+    flash.appendChild(el('div', { class: 'face back' }, [
+      el('span', { class: 'tag' }, 'RU'),
+      el('div', { class: 'trans' }, clean(w.ru)),
+      w.def ? el('div', { class: 'hint' }, truncate(clean(w.def), 180)) : null,
+    ]));
+    flash.onclick = () => { flash.classList.toggle('flipped'); if (flash.classList.contains('flipped')) TTS.speak(w.en); };
+    host.appendChild(el('div', { class: 'flash-wrap' }, flash));
+    host.appendChild(el('div', { class: 'flip-hint' }, 'EN → RU · нажми на карту'));
+    const mark = ok => { recordAnswer(w.id, ok); if (ok) known++; idx++; step(); };
+    host.appendChild(el('div', { class: 'row' }, [
+      el('button', { class: 'btn red grow', onClick: () => mark(false) }, 'Не знаю'),
+      el('button', { class: 'iconbtn', title: 'Озвучить', onClick: () => TTS.speak(w.en) }, '🔊'),
+      el('button', { class: 'btn green grow', onClick: () => mark(true) }, 'Знаю ✓'),
+    ]));
+    host.appendChild(el('button', { class: 'btn ghost block', style: { marginTop: '10px' }, onClick: () => { setStatus(w.id, 'learned'); toast('Помечено: выучено'); idx++; step(); } }, 'Уже выучил насовсем'));
+  }
+  step();
+}
+
+function startMatching() {
+  const all = shuffle(pool());
+  if (all.length < 4) { toast('Нужно минимум 4 слова в выборке'); return; }
+  const BATCH = 5;
+  let pos = 0, matched = 0, wrong = 0;
+  function step() {
+    const batch = all.slice(pos, pos + BATCH);
+    if (batch.length < 2) return Results({ correct: matched, total: matched + wrong, missedIds: [], title: 'Сопоставление', retry: startMatching, customNote: `Совпадений: ${matched}, ошибок: ${wrong}` });
+    const host = sessionFrame(pos, all.length, matched, 'Сопоставление');
+    const grid = el('div', { class: 'match-grid' });
+    const colL = el('div', { class: 'match-col' }), colR = el('div', { class: 'match-col' });
+    let sel = null, remaining = batch.length;
+    function item(w, field, col) {
+      const it = el('div', { class: 'match-item' }, field === 'en' ? w.en : truncate(shortRu(w.ru), 48));
+      it.dataset.id = w.id; it.dataset.col = col;
+      it.onclick = () => {
+        if (it.classList.contains('done')) return;
+        if (!sel) { sel = it; it.classList.add('sel'); return; }
+        if (sel === it) { it.classList.remove('sel'); sel = null; return; }
+        if (sel.dataset.col === it.dataset.col) { sel.classList.remove('sel'); sel = it; it.classList.add('sel'); return; }
+        if (sel.dataset.id === it.dataset.id) {
+          sel.classList.add('done'); it.classList.add('done'); sel.classList.remove('sel');
+          recordAnswer(+it.dataset.id, true); matched++; remaining--; TTS.speak(byId(+it.dataset.id).en);
+          sel = null;
+          if (remaining === 0) { pos += BATCH; setTimeout(step, 480); }
+        } else {
+          const a = sel, b = it; a.classList.add('bad'); b.classList.add('bad'); wrong++;
+          setTimeout(() => { a.classList.remove('bad', 'sel'); b.classList.remove('bad'); }, 420);
+          sel = null;
+        }
+      };
+      return it;
+    }
+    shuffle(batch).forEach(w => colL.appendChild(item(w, 'en', 'L')));
+    shuffle(batch).forEach(w => colR.appendChild(item(w, 'ru', 'R')));
+    grid.appendChild(colL); grid.appendChild(colR);
+    host.appendChild(el('div', { class: 'card' }, [el('div', { class: 'qprompt-label center', style: { marginBottom: '4px' } }, 'Соедини слово с переводом'), grid]));
+  }
+  step();
+}
+
+function startSRS() {
+  let due = dueWords();
+  if (due.length < 10) due = due.concat(shuffle(newWords()).slice(0, 10 - due.length));
+  if (!due.length) {
+    return mount(el('div', { class: 'card center' }, [
+      el('div', { style: { fontSize: '46px' } }, '🎉'),
+      el('h2', null, 'На сегодня всё!'),
+      el('p', { class: 'muted' }, 'Слов к повторению нет. Загляни позже или поучи новые в других режимах.'),
+      el('button', { class: 'btn primary', style: { marginTop: '8px' }, onClick: () => Home() }, 'На главную'),
+    ]), { title: 'Умное повторение' });
+  }
+  const items = shuffle(due);
+  let idx = 0, recalled = 0;
+  function step() {
+    if (idx >= items.length) return Results({ correct: recalled, total: items.length, missedIds: [], title: 'Умное повторение', retry: startSRS, customNote: 'Повторение сохранено. Возвращайся завтра 👋' });
+    const w = items[idx];
+    const p = prog(w.id);
+    const host = sessionFrame(idx, items.length, recalled, 'Умное повторение');
+    const card = el('div', { class: 'card qcard' }, [
+      el('div', { class: 'qprompt-label' }, p.box === 0 ? 'Новое слово' : `Память: ${p.box}/7`),
+      el('div', { class: 'qprompt' }, w.en),
+      speakBtn(w),
+    ]);
+    const reveal = el('button', { class: 'btn block', style: { marginTop: '14px' }, onClick: doReveal }, 'Показать перевод');
+    card.appendChild(reveal);
+    host.appendChild(card);
+    setTimeout(() => TTS.speak(w.en), 200);
+    function doReveal() {
+      reveal.remove();
+      card.appendChild(el('div', { class: 'trans', style: { marginTop: '10px', fontSize: '18px' } }, clean(w.ru)));
+      if (w.def) card.appendChild(el('div', { class: 'hint', style: { marginTop: '8px' } }, truncate(clean(w.def), 170)));
+      card.appendChild(el('div', { class: 'row', style: { marginTop: '16px' } }, [
+        el('button', { class: 'btn red grow', onClick: () => grade(false) }, 'Не вспомнил'),
+        el('button', { class: 'btn green grow', onClick: () => grade(true) }, 'Вспомнил ✓'),
+      ]));
+    }
+    function grade(ok) { recordAnswer(w.id, ok); if (ok) recalled++; idx++; step(); }
+  }
+  step();
+}
+
+function startExam() {
+  if (!needWords(4)) return;
+  const p = pool().length;
+  const lens = [...new Set([10, 20, 30, p].filter(n => n <= p))];
+  const box = el('div', { class: 'chips' });
+  lens.forEach(n => box.appendChild(el('button', { class: 'btn', onClick: () => runExam(n) }, n === p ? `Все ${n}` : `${n} вопросов`)));
+  mount(el('div', { class: 'card' }, [
+    el('h2', null, '📝 Экзамен'),
+    el('p', { class: 'muted' }, `Смешанные вопросы (выбор перевода в обе стороны + впиши слово) по текущей выборке: ${p} сл. В конце — оценка и разбор ошибок.`),
+    el('h3', { style: { marginTop: '12px' } }, 'Сколько вопросов?'),
+    box,
+  ]), { title: 'Экзамен' });
+}
+function runExam(n) {
+  loopSession(shuffle(pool()).slice(0, n), 'Экзамен', startExam, (w, card, done) => {
+    const t = pick(['en2ru', 'ru2en', 'type']);
+    if (t === 'type') qTyping(w, card, done); else qMC(w, card, t, done);
+  }, { timed: true });
+}
+
+/* ---------------- List ---------------- */
+function witem(w) {
+  const p = prog(w.id);
+  const dot = el('span', { class: 'dot ' + effLevel(w) });
+  const en = el('div', { class: 'en' }, [
+    dot, el('span', null, w.en),
+    el('button', { class: 'iconbtn', style: { width: '28px', height: '28px', fontSize: '13px', marginLeft: 'auto' }, onClick: e => { e.stopPropagation(); TTS.speak(w.en); } }, '🔊'),
+  ]);
+  const known = el('button', { class: 'pill' + (p.status === 'known' ? ' on-known' : '') }, 'Знаю');
+  const learned = el('button', { class: 'pill' + (p.status === 'learned' ? ' on-learned' : '') }, 'Выучено');
+  const lvl = el('button', { class: 'pill' }, 'Уровень: ' + levelShort(effLevel(w)));
+  known.onclick = e => { e.stopPropagation(); setStatus(w.id, prog(w.id).status === 'known' ? 'unknown' : 'known'); known.classList.toggle('on-known'); learned.classList.remove('on-learned'); };
+  learned.onclick = e => { e.stopPropagation(); setStatus(w.id, prog(w.id).status === 'learned' ? 'unknown' : 'learned'); learned.classList.toggle('on-learned'); known.classList.remove('on-known'); };
+  lvl.onclick = e => { e.stopPropagation(); cycleLevel(w); lvl.textContent = 'Уровень: ' + levelShort(effLevel(w)); dot.className = 'dot ' + effLevel(w); };
+  const it = el('div', { class: 'witem' }, [en, el('div', { class: 'ru' }, w.ru)]);
+  if (w.def) it.appendChild(el('div', { class: 'def' }, w.def));
+  it.appendChild(el('div', { class: 'bar' }, [known, learned, lvl]));
+  if (w.def) it.addEventListener('click', () => it.classList.toggle('open'));
+  return it;
+}
+function ListView() {
+  const wrap = el('div', null);
+  const search = el('input', { class: 'search', placeholder: 'Поиск по слову или переводу…' });
+  const lvlRow = el('div', { class: 'chips', style: { marginBottom: '10px' } });
+  const listBox = el('div', { class: 'wlist' });
+  const countLine = el('div', { class: 'muted', style: { fontSize: '13px', margin: '2px 0 10px' } });
+  let lvl = 'all';
+  function render() {
+    const q = search.value.toLowerCase().trim();
+    const arr = WORDS.filter(w => (lvl === 'all' || effLevel(w) === lvl) && (!q || w.en.toLowerCase().includes(q) || w.ru.toLowerCase().includes(q)));
+    listBox.innerHTML = '';
+    countLine.textContent = `Показано: ${arr.length} из ${TOTAL}`;
+    if (!arr.length) { listBox.appendChild(el('div', { class: 'empty' }, 'Ничего не найдено')); return; }
+    arr.forEach(w => listBox.appendChild(witem(w)));
+  }
+  [['all', 'Все'], ['easy', '🟢'], ['medium', '🟡'], ['hard', '🔴']].forEach(([v, l]) => {
+    const c = el('button', { class: 'chip' + (v === 'all' ? ' on' : '') }, l);
+    c.onclick = () => { lvl = v; [...lvlRow.children].forEach(x => x.classList.remove('on')); c.classList.add('on'); render(); };
+    lvlRow.appendChild(c);
+  });
+  search.addEventListener('input', render);
+  wrap.appendChild(search); wrap.appendChild(lvlRow); wrap.appendChild(countLine); wrap.appendChild(listBox);
+  mount(wrap, { title: 'Список слов', sub: 'нажми на слово — определение' });
+  render();
+}
+
+/* ---------------- Settings ---------------- */
+function switchEl(on, cb) {
+  const s = el('div', { class: 'switch' + (on ? ' on' : '') });
+  s.onclick = () => { const v = !s.classList.contains('on'); s.classList.toggle('on', v); cb(v); };
+  return s;
+}
+function setRow(lbl, sub, ctrl) {
+  return el('div', { class: 'set-row' }, [el('div', { class: 'grow' }, [el('div', { class: 'lbl' }, lbl), sub ? el('div', { class: 'sub' }, sub) : null]), ctrl]);
+}
+function SettingsView() {
+  const wrap = el('div', null);
+  const c = el('div', { class: 'card' }, [el('h2', null, '⚙️ Настройки')]);
+  c.appendChild(setRow('Звук (произношение)', 'Озвучка английских слов', switchEl(DB.settings.audio, v => { DB.settings.audio = v; save(); })));
+  const rate = el('input', { type: 'range', min: '0.6', max: '1.1', step: '0.1', value: DB.settings.rate });
+  rate.oninput = () => { DB.settings.rate = parseFloat(rate.value); save(); };
+  c.appendChild(setRow('Скорость речи', 'Медленнее ← → быстрее', rate));
+  const goal = el('input', { type: 'number', min: '5', max: '300', value: DB.stats.dailyGoal, class: 'tinput', style: { width: '90px', fontSize: '15px', padding: '8px' } });
+  goal.onchange = () => { DB.stats.dailyGoal = Math.max(5, parseInt(goal.value) || 20); save(); };
+  c.appendChild(setRow('Дневная цель', 'Ответов в день', goal));
+  c.appendChild(setRow('Тёмная тема', '', switchEl(DB.settings.theme === 'dark', v => { DB.settings.theme = v ? 'dark' : 'light'; save(); applyTheme(); })));
+  wrap.appendChild(c);
+
+  const ec = el('div', { class: 'card', style: { marginTop: '12px' } });
+  ec.appendChild(el('h3', null, 'Перенос прогресса (ПК ↔ телефон)'));
+  ec.appendChild(el('p', { class: 'muted', style: { fontSize: '12px' } }, 'Скопируй код и вставь на другом устройстве:'));
+  const out = el('textarea', { class: 'tta', readonly: 'true' });
+  out.value = JSON.stringify({ progress: DB.progress, stats: DB.stats });
+  ec.appendChild(out);
+  ec.appendChild(el('button', { class: 'btn block', style: { marginTop: '8px' }, onClick: () => { out.select(); try { navigator.clipboard.writeText(out.value); } catch (e) {} try { document.execCommand('copy'); } catch (e) {} toast('Скопировано'); } }, '📋 Скопировать'));
+  const inp = el('textarea', { class: 'tta', style: { marginTop: '10px' }, placeholder: 'Вставь код сюда и нажми «Загрузить»' });
+  ec.appendChild(inp);
+  ec.appendChild(el('button', { class: 'btn block', style: { marginTop: '8px' }, onClick: () => { try { const o = JSON.parse(inp.value); if (o.progress) DB.progress = o.progress; if (o.stats) DB.stats = Object.assign(DB.stats, o.stats); save(); toast('Прогресс загружен'); Home(); } catch (e) { toast('Не удалось прочитать код'); } } }, '⬇️ Загрузить'));
+  wrap.appendChild(ec);
+
+  wrap.appendChild(el('div', { class: 'card', style: { marginTop: '12px' } }, [
+    el('button', { class: 'btn red block', onClick: () => { if (confirm('Сбросить весь прогресс? Это нельзя отменить.')) { DB = defaultDB(); save(); applyTheme(); toast('Прогресс сброшен'); Home(); } } }, '🗑 Сбросить прогресс'),
+  ]));
+  mount(wrap, { title: 'Настройки' });
+}
+
+/* ---------------- Results ---------------- */
+function retryMissed(ids, title) {
+  loopSession(shuffle(ids.map(byId)), title + ' · ошибки', null, (w, c, d) => qMC(w, c, 'mixed', d));
+}
+function Results({ correct, total, missedIds = [], title = 'Итог', retry, customNote }) {
+  const pct = total ? Math.round(correct / total * 100) : 0;
+  const grade = pct >= 90 ? 'Отлично! 🏆' : pct >= 70 ? 'Хорошо 👍' : pct >= 50 ? 'Неплохо, повтори 💪' : 'Ещё поучи 📚';
+  const card = el('div', { class: 'card center' }, [
+    el('div', { class: 'result-score' }, pct + '%'),
+    el('div', { class: 'result-grade' }, `${correct} из ${total} верно`),
+    el('div', { class: 'muted', style: { marginTop: '4px' } }, grade),
+    customNote ? el('div', { class: 'muted', style: { marginTop: '6px' } }, customNote) : null,
+  ]);
+  if (missedIds.length) {
+    const m = el('div', { class: 'missed' }, el('h3', null, 'Ошибки — повтори:'));
+    missedIds.forEach(id => { const w = byId(id); m.appendChild(el('div', { class: 'm' }, [el('b', null, w.en), document.createTextNode('  —  ' + shortRu(w.ru))])); });
+    card.appendChild(m);
+  }
+  const acts = el('div', { class: 'row wrap', style: { marginTop: '16px' } });
+  if (missedIds.length) acts.appendChild(el('button', { class: 'btn', onClick: () => retryMissed(missedIds, title) }, '🔁 Повторить ошибки'));
+  if (retry) acts.appendChild(el('button', { class: 'btn', onClick: retry }, 'Ещё раз'));
+  acts.appendChild(el('button', { class: 'btn primary grow', onClick: () => Home() }, 'На главную'));
+  card.appendChild(acts);
+  mount(card, { title });
+  if (pct >= 90 && total >= 5) toast('🎉 Отличный результат!');
+}
+
+/* ---------------- Init ---------------- */
+load();
+applyTheme();
+TTS.init();
+Home();
+
+</script>
+</body>
+</html>
